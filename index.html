@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primoficio · Madera con oficio</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="primoficio_icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="primoficio_icono_180.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="sr-only" href="#contenido">Saltar al contenido</a>
+
+<!-- ===================== BARRA SUPERIOR ===================== -->
+<div class="topbar on-dark">
+  <span class="larga">Despacho gratis sobre $150.000 · Retiro en planta Lautaro</span>
+  <span class="corta">Despacho gratis sobre $150.000 · Retiro en Lautaro</span>
+</div>
+
+<!-- ===================== CABECERA ===================== -->
+<header class="hdr">
+  <div class="wrap hdr__row">
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer" data-open-drawer>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2D2F" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="#" aria-label="Primoficio, inicio">
+      <img src="img/logo/primoficio_logo_principal.svg" alt="Primoficio" width="150" height="42">
+      <span class="brand__bajada">Madera con oficio</span>
+    </a>
+    <form class="search" role="search" id="buscador">
+      <label class="sr-only" for="q">Buscar</label>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5E6467" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Busca por producto o medida: guardapolvo, 2 × 4, puerta 80…">
+    </form>
+    <button class="search-btn" aria-label="Buscar" aria-expanded="false" aria-controls="buscador" data-toggle-search>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2D2F" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <a class="cart" href="#" aria-label="Carro, 3 packs" aria-haspopup="dialog" aria-controls="carro" data-open-carro>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2D2F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.3 10.6a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.5-1.2L21 8H6.1"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg>
+    <span class="cart__n" aria-hidden="true">3</span></a>
+  </div>
+  <nav class="nav" aria-label="Categorías">
+    <ul class="wrap">
+      <li><a href="#">Molduras</a></li>
+      <li><a href="#">Puertas y marcos</a></li>
+      <li><a href="#">Tableros</a></li>
+      <li><a href="#">Madera dimensionada</a></li>
+      <li><a href="#">Polines</a></li>
+      <li class="sep"><a href="#">Despacho y retiro</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__bg" data-close-drawer></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menú">
+    <div class="drawer__top">
+      <img src="img/logo/primoficio_logo_principal.svg" alt="Primoficio" width="124">
+      <button class="menu-btn" style="display:grid" aria-label="Cerrar menú" data-close-drawer>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2D2F" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <ul>
+      <li><a href="#">Molduras</a></li>
+      <li><a href="#">Puertas y marcos</a></li>
+      <li><a href="#">Tableros</a></li>
+      <li><a href="#">Madera dimensionada</a></li>
+      <li><a href="#">Polines</a></li>
+      <li class="sep"><a href="#">Despacho y retiro</a></li>
+    </ul>
+  </div>
+</div>
+
+<main id="contenido">
+
+<!-- ===================== 1 · PORTADA ===================== -->
+<section class="hero" aria-labelledby="t-hero">
+  <div class="hero__img img">
+    <img data-rv="img" id="hero-img" src="img/portada-banner-a.webp" alt="Tableros de pino apilados" fetchpriority="high">
+  </div>
+  <div class="wrap hero__wrap">
+    <div class="hero__panel">
+      <p class="kicker" data-rv style="--d:.15s">Directo de la planta · venta por pack</p>
+      <h1 id="t-hero" data-rv style="--d:.25s">Madera para tu obra, directo de la <span class="acento">planta</span>.</h1>
+      <p class="hero__bajada" data-rv style="--d:.4s">Molduras, puertas, tableros, madera dimensionada y polines, directo de nuestra planta de Lautaro. Compra por pack, calcula cuánto necesitas y recíbelo en tu casa o retíralo en planta.</p>
+      <div class="hero__btns" data-rv style="--d:.55s">
+        <a class="btn btn--verde" href="#categorias">Ver productos</a>
+        <a class="btn btn--borde" href="#">Calcular cuánto necesito</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 2 · BENEFICIOS ===================== -->
+<section class="benef" aria-label="Beneficios">
+  <div class="wrap">
+    <div class="benef__grid">
+      <div class="benef__item" data-rv style="--d:0.00s"><div class="benef__ico" aria-hidden="true"><svg viewBox="21.0 5.5 85.0 85.0"><defs><pattern id="fh0" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#A07112" stroke-width="1.2"/></pattern></defs><g fill="none" stroke="#2B2D2F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="22" width="16" height="16" rx="3" /><rect x="40" y="22" width="16" height="16" rx="3" /><rect x="58" y="22" width="16" height="16" rx="3" /><rect x="22" y="40" width="16" height="16" rx="3" /><rect x="40" y="40" width="16" height="16" rx="3" fill="url(#fh0)"/><rect x="58" y="40" width="16" height="16" rx="3" /><rect x="22" y="58" width="16" height="16" rx="3" /><rect x="40" y="58" width="16" height="16" rx="3" /><rect x="58" y="58" width="16" height="16" rx="3" /><path d="M38 14v68M42 14v68"/></g></svg></div><h3>Venta por pack</h3><p>Compras el pack completo y ves siempre cuánto te sale cada pieza.</p></div>
+      <div class="benef__item" data-rv style="--d:0.09s"><div class="benef__ico" aria-hidden="true"><svg viewBox="11.0 21.0 74.0 74.0"><defs><pattern id="fh1" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#A07112" stroke-width="1.2"/></pattern></defs><g fill="none" stroke="#2B2D2F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 54 30 38l18 16v24H12z"/><rect x="24" y="62" width="12" height="16" fill="url(#fh1)"/><path d="M52 70h22" stroke-dasharray="3 4"/><circle cx="82" cy="70" r="7" stroke="#A07112"/><circle cx="82" cy="70" r="2" fill="#A07112" stroke="#A07112"/></g></svg></div><h3>Directo de la planta</h3><p>Despachamos desde nuestra planta de Lautaro. Detrás está Ferramenta, empresa familiar de la madera desde 1904.</p></div>
+      <div class="benef__item" data-rv style="--d:0.18s"><div class="benef__ico" aria-hidden="true"><svg viewBox="19.0 10.9 81.2 81.2"><defs><pattern id="fh2" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#A07112" stroke-width="1.2"/></pattern></defs><g fill="none" stroke="#2B2D2F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M52.5 35.5a19 19 0 0 1 0 25 19 19 0 0 1 0-25z" fill="url(#fh2)" stroke="none"/><circle cx="40" cy="48" r="19"/><circle cx="65" cy="48" r="19"/><path d="M27 62l-7 12 14-6M78 62l7 12-14-6"/></g></svg></div><h3>Te asesoramos</h3><p>Las fichas calculan cuánto llevar. Y si no sabes cuál te sirve, por WhatsApp te responde alguien que sabe de madera.</p></div>
+      <div class="benef__item" data-rv style="--d:0.27s"><div class="benef__ico" aria-hidden="true"><svg viewBox="11.0 3.0 90.0 90.0"><defs><pattern id="fh3" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#A07112" stroke-width="1.2"/></pattern></defs><g fill="none" stroke="#2B2D2F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="40" width="26" height="16" rx="3" stroke-dasharray="3 3"/><rect x="58" y="40" width="26" height="16" rx="3" fill="url(#fh3)"/><path d="M25 32a26 22 0 0 1 46 0"/><path d="M66 27l5 5 5-6"/><path d="M71 64a26 22 0 0 1-46 0"/><path d="M30 69l-5-5-5 6"/></g></svg></div><h3>Si nos equivocamos, lo cambiamos</h3><p>Si el error de producto o de medida es nuestro, lo cambiamos sin costo, incluido el despacho.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Opiniones de clientes (parte del bloque 2 · Beneficios) -->
+<section class="sec opin" aria-label="Opiniones de clientes">
+  <div class="opin__tip" id="opin-tip" aria-hidden="true">Datos de ejemplo. En el sitio, nota, número y las 3 opiniones más recientes se leen de Google. El bloque aparece solo cuando existan opiniones.</div>
+  <div class="wrap" style="position:relative">
+    <div class="opin__grid">
+      <div class="opin__c opin__c--nota" data-rv style="--d:0.00s"><div class="opin__top"><span>Google</span></div><strong>4,8</strong><div class="opin__st" role="img" aria-label="5 de 5 estrellas">★★★★★<i></i></div><span class="opin__n">126 opiniones · Google</span></div>
+      <div class="opin__lista" data-carrusel aria-label="Opiniones">
+        <figure class="opin__c opin__c--suave" data-rv style="--d:0.09s"><div class="opin__top"><span class="opin__av" aria-hidden="true">C</span><time>18 nov 2026</time></div><div class="opin__st" role="img" aria-label="5 de 5 estrellas">★★★★★<i></i></div><blockquote><p>Pedí dos packs de guardapolvo y la calculadora me dijo justo lo que necesitaba. No sobró casi nada.</p></blockquote><figcaption><b>Carolina M.</b><br><span class="opin__comuna">Temuco</span></figcaption></figure>
+        <figure class="opin__c opin__c--verde" data-rv style="--d:0.18s"><div class="opin__top"><span class="opin__av" aria-hidden="true">J</span><time>2 nov 2026</time></div><div class="opin__st" role="img" aria-label="5 de 5 estrellas">★★★★★<i></i></div><blockquote><p>Retiré en la planta de Lautaro el mismo día. Me ayudaron a cargar y la madera venía seca y derecha.</p></blockquote><figcaption><b>Jorge P.</b><br><span class="opin__comuna">Lautaro</span></figcaption></figure>
+        <figure class="opin__c opin__c--grafito" data-rv style="--d:0.27s"><div class="opin__top"><span class="opin__av" aria-hidden="true">D</span><time>27 oct 2026</time></div><div class="opin__st" role="img" aria-label="4 de 5 estrellas">★★★★<i>★</i></div><blockquote><p>Por WhatsApp me explicaron qué marco servía para mi puerta. Llegó a Villarrica en dos días.</p></blockquote><figcaption><b>Daniela R.</b><br><span class="opin__comuna">Villarrica</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3 · CATEGORÍAS ===================== -->
+<section class="sec" id="categorias" aria-labelledby="t-cats" style="padding-top:0">
+    <div class="wrap"><div class="cats__head" data-rv><h2 class="h-sec" id="t-cats">Compra por categoría</h2><p class="lede">Madera para construir y terminar tu obra, con la medida real en cada ficha.</p></div></div>
+    <div class="c2"><a class="c2__c" href="#" data-rv style="--d:0.00s;--tono:#E8E7DB"><img src="img/cat-madera-dimensionada-pp.webp" alt="Piezas de pino seco cepillado apiladas, vistas desde sus cantos" loading="lazy" decoding="async"><span class="cgo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Madera dimensionada</h3><p>Pino impregnado y cepillado seco para estructura, y revestimientos para piso, cielo y muros.</p></a><a class="c2__c" href="#" data-rv style="--d:0.08s;--tono:#2B2D2F"><img src="img/cat-puertas-marcos-pp.webp" alt="Puerta de pino radiata de dos paneles con el panel superior en arco" loading="lazy" decoding="async"><span class="cgo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Puertas y marcos</h3><p>Puertas de exterior en pino radiata y Oregón, y de interior en HDF y terciado. Marcos de puerta de pino finger en 5 medidas, según el ancho de tu muro.</p></a><a class="c2__c c2__c--xl" href="#" data-rv style="--d:0.16s;--tono:#DCEBC8"><img src="img/cat-molduras-pp.webp" alt="Guardapolvos rodón de pino finger joint apoyados contra un muro" loading="lazy" decoding="async"><span class="cgo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Molduras</h3><p>Guardapolvos, cornisas, cuartos rodón y cubrejuntas para terminar los encuentros del muro con el piso y con el cielo, y piezas para escaleras.</p></a><a class="c2__c" href="#" data-rv style="--d:0.24s;--tono:#E2E4D8"><img src="img/cat-tableros-pp.webp" alt="Tableros de pino finger joint apilados, con sus cantos de 18 mm a la vista" loading="lazy" decoding="async"><span class="cgo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Tableros</h3><p>Tablero de pino finger joint de 18 mm, en plancha de 1,02 × 2,44 m, para muebles y repisas.</p></a><a class="c2__c" href="#" data-rv style="--d:0.32s;--tono:#3F7A2A"><img src="img/cat-polines-pp.webp" alt="Polines impregnados apilados, con los anillos del corte a la vista" loading="lazy" decoding="async"><span class="cgo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Polines</h3><p>Polines impregnados para cercos y obras de exterior.</p></a></div>
+</section>
+
+<!-- ===================== 4 · PACKS DESTACADOS ===================== -->
+<section class="sec packs" aria-labelledby="t-packs">
+  <div class="wrap">
+    <h2 class="h-sec" id="t-packs" data-rv>Packs destacados</h2>
+    <div class="pc" data-carrusel aria-label="Packs destacados">
+        <article class="pc__c" data-rv style="--d:0.00s">
+          <div class="pc__foto"><img src="img/pack-guardapolvo-rodon.webp" alt="Guardapolvo rodón de pino finger joint" loading="lazy" decoding="async"><a class="pc__cat" href="#">Molduras</a></div>
+          <h3><a href="#">Pack 10 guardapolvos rodón</a></h3><p class="pc__pz">$0.000 por pieza</p>
+          <div class="pc__pie"><p class="pc__precio"><b>$0.000</b> por pack</p><a class="pc__btn" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Ver y calcular</span></a></div>
+        </article>
+        <article class="pc__c" data-rv style="--d:0.09s">
+          <div class="pc__foto"><img src="img/pack-cuarto-rodon.webp" alt="Cuarto rodón de pino finger joint" loading="lazy" decoding="async"><a class="pc__cat" href="#">Molduras</a></div>
+          <h3><a href="#">Pack 10 cuartos rodón</a></h3><p class="pc__pz">$0.000 por pieza</p>
+          <div class="pc__pie"><p class="pc__precio"><b>$0.000</b> por pack</p><a class="pc__btn" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Ver y calcular</span></a></div>
+        </article>
+        <article class="pc__c" data-rv style="--d:0.18s">
+          <div class="pc__foto"><img src="img/set-marco-puerta.webp" alt="Marco de puerta recto de pino finger joint" loading="lazy" decoding="async"><a class="pc__cat" href="#">Puertas y marcos</a></div>
+          <h3><a href="#">Set marco de puerta</a></h3><p class="pc__pz">&nbsp;</p>
+          <div class="pc__pie"><p class="pc__precio"><b>$0.000</b> por set</p><a class="pc__btn" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Elegir medida</span></a></div>
+        </article>
+        <article class="pc__c" data-rv style="--d:0.27s">
+          <div class="pc__foto"><img src="img/pack-polines-impregnados.webp" alt="Polín impregnado" loading="lazy" decoding="async"><a class="pc__cat" href="#">Polines</a></div>
+          <h3><a href="#">Pack 4 polines impregnados</a></h3><p class="pc__pz">$0.000 por pieza</p>
+          <div class="pc__pie"><p class="pc__precio"><b>$0.000</b> por pack</p><a class="pc__btn" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Ver y calcular</span></a></div>
+        </article>
+      </div>
+  </div>
+</section>
+
+<!-- ===================== 5 · CALCULADORA ===================== -->
+<section class="calc on-dark" aria-labelledby="t-calc">
+  <!-- C · El pack: foto de fondo con los datos del ejemplo señalados sobre el pack -->
+  <div class="cC__foto" aria-hidden="true">
+    <div class="cC__img">
+      <img src="img/calc-pack.webp" srcset="img/calc-pack-1200.webp 1200w, img/calc-pack.webp 2400w" sizes="(max-width:860px) 180vw, 100vw" alt="" width="2400" height="1018" loading="lazy">
+      <svg class="cC__guias" viewBox="0 0 1400 593" preserveAspectRatio="none" fill="none">
+        <path class="g3" d="M228 338 L200 440 H186"/>
+      </svg>
+      <span class="cC__pt" style="left:16.29%;top:57%"></span>
+      <span class="cC__dato cC__dato--pack" style="right:87.14%;top:74.2%"><b>1</b> pack</span>
+    </div>
+  </div>
+  <div class="wrap cC">
+    <p class="sr-only">Guardapolvo de 3 m: 1 pack</p>
+    <div class="cC__copy" data-rv><h2 id="t-calc">¿Cuántos packs necesito?</h2><p>Ingresa las medidas de tu obra en la ficha: metros lineales para molduras y madera, m² para pisos, cielos y revestimientos, y metros de cerco para polines. La calculadora te dice cuántas piezas y packs llevar, suma un 10&nbsp;% para los cortes y los agrega al carro.</p>
+      <span class="cC__nota">Guardapolvo de 3 m: 24 m de muro · 26,4 m con 10&nbsp;% para cortes · 9 piezas · 1 pack</span>
+      <a class="btn btn--verde calc__btn btn--auto" href="#">Probar la calculadora<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ===================== 6 · REMANUFACTURA ===================== -->
+<section class="sec rman" aria-labelledby="t-reman">
+  <div class="wrap rman__grid">
+    <figure class="rman__foto" data-rv="img"><img src="img/remanufactura-finger-f.webp" srcset="img/remanufactura-finger-f-800.webp 800w, img/remanufactura-finger-f.webp 1400w" sizes="(max-width:860px) 100vw, 50vw" alt="Extremo de una pieza de pino cortado en dientes de finger joint" width="1400" height="1400" loading="lazy" decoding="async"></figure>
+    <div class="rman__copy" data-rv style="--d:.15s">
+      <p class="kicker">Qué es la remanufactura</p>
+      <h2 id="t-reman">Madera más estable, sin nudos.</h2>
+      <p>Remanufacturar es volver a trabajar la madera para mejorarla. El finger joint une tramos cortos de pino sin nudos con uniones dentadas y encoladas, y forma piezas largas, rectas y parejas. Por eso cada moldura, marco o tablero finger queda más recto y estable que una pieza maciza con nudos, y llega listo para pintar.</p>
+      <p class="rman__cierre">Primoficio es la tienda de Ferramenta para quienes construyen o renuevan su casa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 7 · ENTREGA ===================== -->
+<section class="sec" aria-labelledby="t-ent">
+  <div class="wrap">
+    <h2 class="h-sec" id="t-ent" data-rv>Recíbelo o retíralo</h2>
+    <div class="entrega__grid">
+      <div class="ent" data-rv style="--d:0.00s">
+        <div class="img"><img src="img/entrega-despacho.webp" alt="Camioneta de reparto con packs de molduras frente a una casa" loading="lazy" decoding="async"></div>
+        <div class="ent__body">
+          <h3>Despacho a Temuco (incluido Labranza), Padre Las Casas, Lautaro y Cajón.</h3>
+          <p>Sobre $150.000 es gratis; bajo ese monto, el valor se calcula en el carro según el volumen y la comuna.</p>
+          <a class="link" href="#">Ver comunas y tarifas</a>
+        </div>
+      </div>
+      <div class="ent" data-rv style="--d:0.12s">
+        <div class="img"><img src="img/entrega-retiro.webp" alt="Packs de pino listos para retiro bajo un galpón" loading="lazy" decoding="async"></div>
+        <div class="ent__body">
+          <h3>Retiro en planta Lautaro.</h3>
+          <p>Compra en línea y retira en Parcela 22, El Cardal, Lote B, Lautaro, de lunes a viernes, de 9:00 a 18:00. Te avisamos por WhatsApp o correo cuando tu pedido esté listo.</p>
+          <a class="link" href="#">Cómo llegar a la planta</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 8 · CÓMO COMPRAR ===================== -->
+<section class="sec" aria-labelledby="t-pasos" style="padding-top:0">
+  <div class="wrap cp3">
+    <div class="cp3__lado">
+      <h2 class="h-sec" id="t-pasos" data-rv>Cómo comprar</h2>
+      <div class="cp3__fotos" aria-hidden="true"><img src="img/paso-1.webp" srcset="img/paso-1-640.webp 640w, img/paso-1.webp 1200w" sizes="(max-width:860px) 100vw, 40vw" alt="" width="1200" height="1490" loading="lazy" decoding="async" class=on><img src="img/paso-2.webp" srcset="img/paso-2-640.webp 640w, img/paso-2.webp 1200w" sizes="(max-width:860px) 100vw, 40vw" alt="" width="1200" height="1490" loading="lazy" decoding="async"><img src="img/paso-3.webp" srcset="img/paso-3-640.webp 640w, img/paso-3.webp 1200w" sizes="(max-width:860px) 100vw, 40vw" alt="" width="1200" height="1490" loading="lazy" decoding="async"><img src="img/paso-4.webp" srcset="img/paso-4-640.webp 640w, img/paso-4.webp 1200w" sizes="(max-width:860px) 100vw, 40vw" alt="" width="1200" height="1490" loading="lazy" decoding="async"></div>
+    </div>
+    <ol class="cp3__list" data-rv><li class="cp3__row" data-n="1"><img class="cp3__img" src="img/paso-1-640.webp" alt="Extremos de molduras de pino con distintos perfiles, alineadas lado a lado" width="640" height="795" loading="lazy" decoding="async"><span class="cp3__n" aria-hidden="true">1</span><div><h3>Elige tu producto.</h3><p>Busca por categoría o por el nombre de la pieza.</p></div></li><li class="cp3__row" data-n="2"><img class="cp3__img" src="img/paso-2-640.webp" alt="Huincha de medir extendida sobre una tabla de pino, con un lápiz de carpintero" width="640" height="795" loading="lazy" decoding="async"><span class="cp3__n" aria-hidden="true">2</span><div><h3>Elige la medida y cuánto llevar.</h3><p>En molduras, madera, revestimientos y polines, ingresa tus metros y la ficha te dice cuántos packs necesitas. En puertas, elige el ancho y la ficha te dice qué marco calza con tu muro.</p></div></li><li class="cp3__row" data-n="3"><img class="cp3__img" src="img/paso-3-640.webp" alt="Celular y tarjeta bancaria sobre una tabla de pino" width="640" height="795" loading="lazy" decoding="async"><span class="cp3__n" aria-hidden="true">3</span><div><h3>Paga con Webpay.</h3><p>Elige despacho o retiro en planta y paga con débito, crédito o prepago.</p></div></li><li class="cp3__row" data-n="4"><img class="cp3__img" src="img/paso-4-640.webp" alt="Pack de molduras de pino envuelto y zunchado, con etiqueta kraft, listo para despacho" width="640" height="795" loading="lazy" decoding="async"><span class="cp3__n" aria-hidden="true">4</span><div><h3>Sigue tu pedido por WhatsApp.</h3><p>Te avisamos cuando se confirma, cuando sale o está listo para retirar, y cuando se entrega.</p></div></li></ol>
+  </div>
+</section>
+
+<!-- ===================== CARRO DESPLEGABLE ===================== -->
+<div class="carro" id="carro" aria-hidden="true">
+  <div class="carro__bg" data-close-carro></div>
+  <div class="carro__panel" role="dialog" aria-modal="true" aria-labelledby="t-carro">
+    <div class="carro__cab">
+      <h2 id="t-carro">Tu carro <span data-c-npacks>3 packs</span></h2>
+      <div class="carro__cerrar">
+        <a class="link carro__seguir" href="#" data-close-carro>Seguir comprando</a>
+        <button class="carro__x" type="button" aria-label="Seguir comprando" data-close-carro><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="carro__cuerpo">
+      <div class="envio" data-c-envio>
+        <p class="envio__txt" aria-live="polite" data-c-envio-txt>Te faltan <b>$55.700</b> para el despacho gratis</p>
+        <div class="envio__barra" aria-hidden="true"><i data-c-barra></i></div>
+        <div class="envio__sug" data-c-sug></div>
+      </div>
+      <ul class="lineas" data-c-lineas></ul>
+      <div class="carro__vacio" data-c-vacio hidden><a class="btn btn--verde" href="#" data-close-carro>Seguir comprando</a></div>
+    </div>
+    <div class="carro__pie" data-c-pie>
+      <p class="carro__tot"><span data-c-prod>Productos (3 packs)</span><b data-c-total>$94.300</b></p>
+      <p class="carro__iva">IVA incluido. Boleta o factura.</p>
+      <a class="btn btn--comprar" href="04-carro.html">Ir a pagar</a>
+      <p class="carro__sello"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pago seguro con Webpay</p>
+      <p class="carro__dev">Tienes 15 días para devolver tu compra sin dar motivo. <a href="#">Ver política de cambios</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 9 · SUSCRIPCIÓN ===================== -->
+<section class="subs" aria-labelledby="t-subs">
+  <div class="subs__copy on-green">
+    <h2 id="t-subs" data-rv>Guías de instalación y ofertas de temporada</h2>
+    <p data-rv style="--d:.1s">Déjanos tu correo y recibe $5.000 de descuento en tu primera compra sobre $50.000, más guías para medir, cortar e instalar y los packs de cada temporada.</p>
+    <form class="subs__form" data-rv style="--d:.2s" onsubmit="return false">
+      <label class="sr-only" for="mail">Correo</label>
+      <input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.cl">
+      <button class="btn btn--blanco" type="submit">Suscribirme</button>
+    </form>
+    <p class="subs__legal" data-rv style="--d:0.3s">Al suscribirte, aceptas recibir correos de Primoficio con guías y ofertas. Puedes darte de baja cuando quieras desde el enlace de cada correo. Lee nuestra <a href="#">Política de privacidad</a>.</p>
+    <p class="subs__legal" data-rv style="--d:0.4s">Cupón de $5.000 para tu primera compra sobre $50.000 (IVA incluido, sin contar el despacho). Uno por persona, válido por 30 días desde que lo recibes. No se acumula con otros cupones. <a href="#">Ver bases</a>.</p>
+  </div>
+  <div class="subs__img">
+    <div class="img"><img data-rv="img" src="img/suscripcion-manos.webp" srcset="img/suscripcion-manos-800.webp 800w, img/suscripcion-manos.webp 1400w" sizes="50vw" alt="Manos de un carpintero sosteniendo dos molduras de pino" width="1400" height="1400" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== PIE ===================== -->
+<footer class="foot on-dark">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <img src="img/logo/primoficio_logo_una-tinta_blanco.svg" alt="Primoficio" width="170">
+        <p>Madera para construir y terminar tu obra, directo de nuestra planta en Lautaro.</p>
+      </div>
+      <nav aria-labelledby="f-prod"><h2 id="f-prod">Productos</h2>
+        <ul><li><a href="#">Molduras</a></li><li><a href="#">Puertas y marcos</a></li><li><a href="#">Tableros</a></li><li><a href="#">Madera dimensionada</a></li><li><a href="#">Polines</a></li></ul>
+      </nav>
+      <nav aria-labelledby="f-ayuda"><h2 id="f-ayuda">Ayuda</h2>
+        <ul><li><a href="#">Despacho y retiro</a></li><li><a href="#">Preguntas frecuentes</a></li><li><a href="#">Cambios y devoluciones</a></li><li><a href="#">Términos y condiciones</a></li><li><a href="#">Política de privacidad</a></li><li><a href="#">Guías y consejos</a></li></ul>
+      </nav>
+      <div><h2>Contacto</h2>
+        <ul><li><a href="#">WhatsApp [+56 9 ____ ____]</a></li><li><a href="#">[correo@primoficio.cl]</a></li><li>Planta Lautaro: Parcela 22, El Cardal, Lote B</li><li>Lunes a viernes, de 9:00 a 18:00</li></ul>
+      </div>
+    </div>
+    <div class="foot__legal">
+      <p>Primoficio es una marca de Comercializadora y Distribuidora Ferramenta SpA, RUT <span style="white-space:nowrap">77.066.489-6</span>, Parcela 22, El Cardal, Lote B, Lautaro, Región de La Araucanía.</p>
+      <p class="pago">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B5CF6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        Pago seguro con Webpay · Débito, crédito y prepago
+      </p>
+    </div>
+    <div class="foot__creditos">
+      <p>© 2026 Primoficio. Todos los derechos reservados.</p>
+      <p>Desarrollado por <a href="#">Delta Digital</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== WHATSAPP ===================== -->
+<a class="wa" id="whatsapp" href="#" aria-label="Escríbenos por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+</a>
+
+
+<script src="js/main.js"></script>
+</body>
+</html>

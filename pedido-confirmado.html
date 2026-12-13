@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedido confirmado · Primoficio</title>
+<meta name="description" content="Recibimos tu pedido.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="primoficio_icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="primoficio_icono_180.png">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/compra.css">
+</head>
+<body>
+<a class="sr-only" href="#contenido">Saltar al contenido</a>
+
+<!-- ===================== CABECERA DE COMPRA ===================== -->
+<header class="hdr-co">
+  <div class="wrap hdr-co__row">
+    <a class="brand" href="index.html" aria-label="Primoficio, inicio">
+      <img src="img/logo/primoficio_logo_principal.svg" alt="Primoficio" width="150" height="42">
+    </a>
+    
+  </div>
+</header>
+
+<!-- ===================== 06 · PEDIDO CONFIRMADO ===================== -->
+<main id="contenido" class="conf" data-conf>
+  <div class="wrap">
+    <div class="conf__ok" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+    <h1>¡Gracias, <span data-conf-nombre>Camila</span>! Recibimos tu pedido.</h1>
+    <p class="conf__bajada">Pedido N° <b data-conf-n>10482</b> · pagado con Webpay. Te enviamos el detalle a <b data-conf-correo>camila.soto@correo.cl</b> y te avisaremos por WhatsApp o por correo en cada paso.</p>
+
+    <ol class="seg" aria-label="Estado de tu pedido">
+      <li class="on" aria-current="step"><h2>Confirmado.</h2><p>Hoy estamos preparando tu pedido.</p></li>
+      <li><h2 data-v-despacho>Despachado.</h2><h2 data-v-retiro hidden>Listo para retirar.</h2>
+        <p data-v-despacho>Te avisamos cuando salga de planta.</p><p data-v-retiro hidden>Te avisamos cuando puedas ir a la planta.</p></li>
+      <li><h2 data-v-despacho>Entregado.</h2><h2 data-v-retiro hidden>Retirado.</h2><p>Te mandamos la guía para instalar.</p></li>
+    </ol>
+
+    <div class="conf__pedido">
+      <div class="caja">
+        <section aria-labelledby="t-tp">
+          <h2 id="t-tp">Tu pedido</h2>
+          <div data-tp-lineas></div>
+          <div class="res__fila" style="margin-top:6px;padding-top:12px;border-top:1px solid var(--pf-borde)"><span data-tp-ent>Despacho a Temuco</span><span data-tp-ent-v>$9.900</span></div>
+          <p class="res__tot">Total <b data-tp-total>$104.200</b></p>
+          <p class="res__iva">IVA incluido.</p>
+        </section>
+        <section aria-labelledby="t-entrega">
+          <h2 id="t-entrega">Entrega</h2>
+          <div class="conf__ent" data-v-despacho><p><b>Despacho a <span data-conf-comuna>Temuco</span>.</b> Entregamos de lunes a viernes, de 9:00 a 18:00, en el primer piso o acceso de vehículo. Debe haber alguien para recibir; si no hay nadie, hacemos un segundo intento sin costo.</p></div>
+          <div class="conf__ent" data-v-retiro hidden><p><b>Retiro en planta Lautaro.</b> Retira en Parcela 22, El Cardal, Lote B, Lautaro. Te escribimos por WhatsApp o correo cuando tu pedido esté listo. Presenta tu número de pedido y tu cédula de identidad.</p></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="conf__btns">
+      <a class="btn btn--verde" href="index.html">Volver a la tienda</a>
+      <a class="btn btn--borde" href="guardapolvo-rodon.html#t-inst">Ver cómo instalar</a>
+    </div>
+  </div>
+</main>
+
+
+<!-- ===================== PIE ===================== -->
+<footer class="pie-co on-dark">
+  <div class="wrap foot__creditos">
+    <p>© 2026 Primoficio. Todos los derechos reservados.</p>
+    <p>Desarrollado por <a href="#">Delta Digital</a></p>
+  </div>
+</footer>
+
+<!-- ===================== WHATSAPP ===================== -->
+<a class="wa" id="whatsapp" href="#" aria-label="Escríbenos por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+</a>
+
+
+<script src="js/main.js"></script>
+<script src="js/compra.js"></script>
+</body>
+</html>

@@ -6,12 +6,12 @@ setVw();addEventListener('resize',setVw);
 const drawer=document.getElementById('drawer'),openBtn=document.querySelector('[data-open-drawer]');
 function setDrawer(o){drawer.classList.toggle('abierto',o);drawer.setAttribute('aria-hidden',!o);openBtn.setAttribute('aria-expanded',o);
   if(o){drawer.querySelector('[data-close-drawer].menu-btn').focus()}else{openBtn.focus()}}
-openBtn.addEventListener('click',()=>setDrawer(true));
+if(drawer&&openBtn){openBtn.addEventListener('click',()=>setDrawer(true));
 drawer.querySelectorAll('[data-close-drawer]').forEach(b=>b.addEventListener('click',()=>setDrawer(false)));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('abierto'))setDrawer(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('abierto'))setDrawer(false)})}
 // Buscador celular
 const sBtn=document.querySelector('[data-toggle-search]'),sForm=document.getElementById('buscador');
-sBtn.addEventListener('click',()=>{const o=!sForm.classList.contains('abierta');sForm.classList.toggle('abierta',o);sBtn.setAttribute('aria-expanded',o);if(o)sForm.querySelector('input').focus()});
+if(sBtn&&sForm)sBtn.addEventListener('click',()=>{const o=!sForm.classList.contains('abierta');sForm.classList.toggle('abierta',o);sBtn.setAttribute('aria-expanded',o);if(o)sForm.querySelector('input').focus()});
 // WhatsApp en celular: no tapa los botones de la portada mientras están a la vista
 const wa=document.getElementById('whatsapp'),heroBtns=document.querySelector('.hero__btns');
 if(heroBtns&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>{wa.classList.toggle('oculto',e.isIntersecting&&innerWidth<=860)}).observe(heroBtns)}

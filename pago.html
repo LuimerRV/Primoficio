@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finaliza tu compra · Primoficio</title>
+<meta name="description" content="Completa tus datos, la entrega y paga con Webpay.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="primoficio_icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="primoficio_icono_180.png">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/compra.css">
+</head>
+<body>
+<a class="sr-only" href="#contenido">Saltar al contenido</a>
+
+<!-- ===================== CABECERA DE COMPRA ===================== -->
+<header class="hdr-co">
+  <div class="wrap hdr-co__row">
+    <a class="brand" href="index.html" aria-label="Primoficio, inicio">
+      <img src="img/logo/primoficio_logo_principal.svg" alt="Primoficio" width="150" height="42">
+    </a>
+    <span class="hdr-co__sello"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Pago seguro con Webpay</span></span>
+  </div>
+</header>
+
+<!-- ===================== 05 · PAGO ===================== -->
+<main id="contenido" class="co co--pago">
+  <div class="wrap">
+    <div class="co__cab">
+      <h1>Finaliza tu compra</h1>
+      <ol class="pasos-co" aria-label="Pasos">
+        <li class="on"><i><span>1</span></i>Tus datos</li>
+        <li><i><span>2</span></i>Entrega</li>
+        <li><i><span>3</span></i>Pago</li>
+      </ol>
+    </div>
+
+    <!-- Resultado del pago al volver de Webpay -->
+    <div class="aviso-pago aviso-pago--rechazado" role="alert" data-aviso-pago="rechazado" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><p>Tu pago no se pudo completar. No se hizo ningún cargo a tu tarjeta. Tu carro sigue guardado: puedes intentar de nuevo o pagar con otra tarjeta.</p></div>
+    <div class="aviso-pago aviso-pago--anulado" role="status" data-aviso-pago="anulado" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><p>Cancelaste el pago en Webpay. Tu carro sigue guardado para cuando quieras terminar tu compra.</p></div>
+    <div class="aviso-pago aviso-pago--sinrespuesta" role="status" data-aviso-pago="sinrespuesta" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg><p>Estamos confirmando tu pago con Transbank. No vuelvas a pagar: te escribimos a <b style="display:inline;font-size:inherit">camila.soto@correo.cl</b> en unos minutos con el resultado.</p></div>
+
+    <form class="co__grid" data-pago novalidate>
+      <div class="co__main">
+        <section class="caja" data-paso aria-labelledby="t-datos">
+          <h2 class="caja__t" id="t-datos">1. Tus datos</h2>
+          <div class="campos">
+            <div class="campo campo--ancho"><label for="nombre">Nombre y apellido</label><input id="nombre" name="nombre" type="text" aria-required="true" aria-describedby="nombre-err" autocomplete="name"><p class="campo__err" id="nombre-err"><span>Ingresa tu nombre y apellido.</span></p></div>
+            <div class="campo"><label for="correo">Correo</label><input id="correo" name="correo" type="email" aria-required="true" aria-describedby="correo-err" autocomplete="email" inputmode="email"><p class="campo__err" id="correo-err"><span>Revisa tu correo, por ejemplo nombre@correo.cl.</span></p></div>
+            <div class="campo"><label for="cel">Celular (WhatsApp)</label><div class="tel"><span aria-hidden="true">+56 9</span><input id="cel" name="cel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="1234 5678" aria-required="true" aria-describedby="cel-err" aria-label="Celular (WhatsApp), 8 dígitos después de +56 9"></div><p class="campo__err" id="cel-err"><span>Ingresa los 8 dígitos de tu celular.</span></p></div>
+          </div>
+          <div class="bloque"><label class="chk"><input type="checkbox" name="wsp"><span>Quiero recibir por WhatsApp los avisos de mi pedido y, después, una invitación a dejar mi opinión. Para dejar de recibirlos, responde BAJA.</span></label></div>
+          <fieldset class="bloque" style="border:0;padding:0;margin-inline:0">
+            <legend class="bloque__t">Documento</legend>
+            <div class="radios">
+              <label class="radio"><input type="radio" name="doc" value="boleta" checked>Boleta</label>
+              <label class="radio"><input type="radio" name="doc" value="factura">Factura <small>(pide RUT, razón social y giro)</small></label>
+            </div>
+          </fieldset>
+          <div class="plegable cerrado" data-factura><div><div class="plegable__in campos">
+            <div class="campo"><label for="rut-f">RUT</label><input id="rut-f" name="rut-f" type="text" placeholder="12.345.678-9" aria-required="true" aria-describedby="rut-f-err" data-rut inputmode="text" autocomplete="off"><p class="campo__err" id="rut-f-err"><span>Revisa el RUT, por ejemplo 12.345.678-9.</span></p></div>
+            <div class="campo"><label for="razon">Razón social</label><input id="razon" name="razon" type="text" aria-required="true" aria-describedby="razon-err" autocomplete="organization"><p class="campo__err" id="razon-err"><span>Ingresa la razón social.</span></p></div>
+            <div class="campo campo--ancho"><label for="giro">Giro</label><input id="giro" name="giro" type="text" aria-required="true" aria-describedby="giro-err"><p class="campo__err" id="giro-err"><span>Ingresa el giro.</span></p></div>
+          </div></div></div>
+        </section>
+
+        <section class="caja" data-paso aria-labelledby="t-ent">
+          <h2 class="caja__t" id="t-ent" data-ent-t>2. Entrega · Despacho a domicilio</h2>
+          <div data-pago-despacho>
+            <div class="campos">
+              <div class="campo"><label for="dir">Dirección</label><input id="dir" name="dir" type="text" placeholder="Calle y número" aria-required="true" aria-describedby="dir-err" autocomplete="street-address"><p class="campo__err" id="dir-err"><span>Ingresa la calle y el número.</span></p></div>
+              <div class="campo"><span class="campo__l" id="l-comuna">Comuna</span><div class="fijo" aria-labelledby="l-comuna"><span data-comuna-fija>Temuco</span><a class="link" href="carro.html">Cambiar</a></div></div>
+              <div class="campo campo--ancho"><label for="indic">Indicaciones para el despacho <small>(opcional)</small></label><textarea id="indic" name="indic" rows="2" placeholder="Ej.: casa con portón verde, dejar en bodega"></textarea></div>
+            </div>
+            <p class="descarga">Entregamos de lunes a viernes, de 9:00 a 18:00, en el primer piso o acceso de vehículo. Debe haber alguien para recibir; si no hay nadie, hacemos un segundo intento sin costo.</p>
+          </div>
+          <div data-pago-retiro hidden>
+            <div class="retiro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><p>Retira en Parcela 22, El Cardal, Lote B, Lautaro. Te escribimos por WhatsApp o correo cuando tu pedido esté listo. Presenta tu número de pedido y tu cédula de identidad.</p></div>
+            <div class="bloque"><label class="chk"><input type="checkbox" id="retira-otra"><span>¿Retira otra persona?</span></label></div>
+            <div class="plegable cerrado" data-otra><div><div class="plegable__in campos">
+              <div class="campo"><label for="nom-otra">Nombre de quien retira <small>(opcional)</small></label><input id="nom-otra" name="nom-otra" type="text"></div>
+              <div class="campo"><label for="rut-otra">RUT de quien retira <small>(opcional)</small></label><input id="rut-otra" name="rut-otra" type="text" placeholder="12.345.678-9" aria-describedby="rut-otra-err" data-rut autocomplete="off"><p class="campo__err" id="rut-otra-err"><span>Revisa el RUT, por ejemplo 12.345.678-9.</span></p></div>
+            </div></div></div>
+          </div>
+        </section>
+
+        <section class="caja" data-paso aria-labelledby="t-pago">
+          <h2 class="caja__t" id="t-pago">3. Pago</h2>
+          <div class="webpay"><span class="webpay__radio" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#3F7A2A" stroke-width="1.6"/><circle cx="12" cy="12" r="5" fill="#3F7A2A"/></svg></span>
+            <p><span class="opc__t">Webpay</span><span class="opc__d">Tarjeta de débito, crédito o prepago. Te llevamos al sitio seguro de Transbank.</span></p><span class="webpay__ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg></span></div>
+          <div class="campo pago-acepta"><label class="chk" for="acepto"><input type="checkbox" id="acepto" aria-required="true" aria-describedby="acepto-err"><span>Acepto los <a href="#">términos y condiciones</a>, la <a href="#">política de cambios y devoluciones</a> y la <a href="#">política de privacidad</a>.</span></label><p class="campo__err" id="acepto-err"><span>Acepta los términos para continuar.</span></p></div>
+          <p class="pago-dev">Tienes 15 días para devolver tu compra. <a href="#">Ver política de cambios</a></p>
+        </section>
+      </div>
+
+      <aside class="co__lado" aria-labelledby="t-tp">
+        <div class="caja">
+          <h2 class="caja__t" id="t-tp">Tu pedido</h2>
+          <div data-tp-lineas></div>
+          <div class="res__fila" style="margin-top:6px;padding-top:12px;border-top:1px solid var(--pf-borde)"><span data-tp-ent>Despacho a Temuco</span><span data-tp-ent-v>$9.900</span></div>
+          <p class="res__tot">Total <b data-tp-total>$104.200</b></p>
+          <p class="res__iva">IVA incluido.</p>
+          <button class="btn btn--comprar" type="submit" data-pagar>Pagar con Webpay</button>
+          <a class="link res__volver" href="carro.html">Volver al carro</a>
+        </div>
+      </aside>
+    </form>
+  </div>
+</main>
+
+
+<!-- Barra fija de pago (celular) -->
+<div class="fija-pago" aria-label="Total y pago"><p>Total<b data-tp-total>$104.200</b></p><button class="btn btn--comprar" type="button" data-pagar>Pagar con Webpay</button></div>
+
+<!-- ===================== PIE ===================== -->
+<footer class="pie-co on-dark">
+  <div class="wrap foot__creditos">
+    <p>© 2026 Primoficio. Todos los derechos reservados.</p>
+    <p>Desarrollado por <a href="#">Delta Digital</a></p>
+  </div>
+</footer>
+
+<!-- ===================== WHATSAPP ===================== -->
+<a class="wa" id="whatsapp" href="#" aria-label="Escríbenos por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+</a>
+
+
+<script src="js/main.js"></script>
+<script src="js/compra.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu carro · Primoficio</title>
+<meta name="description" content="Revisa tu carro, elige despacho o retiro en planta y paga con Webpay.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="primoficio_icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="primoficio_icono_180.png">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/compra.css">
+</head>
+<body>
+<a class="sr-only" href="#contenido">Saltar al contenido</a>
+
+<!-- ===================== CABECERA DE COMPRA ===================== -->
+<header class="hdr-co">
+  <div class="wrap hdr-co__row">
+    <a class="brand" href="index.html" aria-label="Primoficio, inicio">
+      <img src="img/logo/primoficio_logo_principal.svg" alt="Primoficio" width="150" height="42">
+    </a>
+    <a class="link" href="molduras.html">Seguir comprando</a>
+  </div>
+</header>
+
+<!-- ===================== 04 · CARRO ===================== -->
+<main id="contenido" class="co">
+  <div class="wrap">
+    <div class="co__cab"><h1>Tu carro</h1></div>
+    <div class="co__grid">
+      <div class="co__main">
+        <ul class="cl-lista" data-cl-lista aria-label="Productos en tu carro"></ul>
+        <div class="caja cl__vacio" data-cl-vacio hidden><a class="btn btn--verde" href="index.html">Seguir comprando</a></div>
+
+        <section class="caja" data-con-lineas aria-labelledby="t-recibir">
+          <h2 class="caja__t" id="t-recibir">¿Cómo quieres recibirlo?</h2>
+          <div class="opcs" role="radiogroup" aria-labelledby="t-recibir">
+            <label class="opc"><input type="radio" name="entrega" value="despacho" checked><span><span class="opc__t">Despacho a domicilio</span><span class="opc__d">En Temuco, Labranza, Padre Las Casas, Lautaro y Cajón. Gratis sobre $150.000; bajo ese monto, valor según volumen y comuna.</span></span></label>
+            <label class="opc"><input type="radio" name="entrega" value="retiro"><span><span class="opc__t">Retiro en planta Lautaro</span><span class="opc__d">Sin costo · lunes a viernes, de 9:00 a 18:00</span></span></label>
+          </div>
+          <div class="plegable" data-ent-despacho><div><div class="plegable__in">
+            <div class="entrega__det">
+              <div class="campo"><label for="comuna-co">Comuna de despacho</label>
+                <div class="sel"><select id="comuna-co"><option>Temuco</option><option>Labranza</option><option>Padre Las Casas</option><option>Lautaro</option><option>Cajón</option><option value="otra">Mi comuna no está en la lista</option></select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2B2D2F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+              <p class="entrega__res" data-ent-res aria-live="polite"></p>
+            </div>
+            <div class="plegable cerrado" data-aviso-comuna><div><div class="aviso-comuna" role="status">
+              <p>Por ahora despachamos en Temuco (incluido Labranza), Padre Las Casas, Lautaro y Cajón. Puedes comprar igual y retirar sin costo en nuestra planta de Lautaro.</p>
+              <button class="btn btn--borde" type="button" data-a-retiro>Cambiar a retiro en planta</button>
+            </div></div></div>
+          </div></div></div>
+          <div class="plegable cerrado" data-ent-retiro><div><div class="plegable__in">
+            <div class="retiro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><p>Retira en Parcela 22, El Cardal, Lote B, Lautaro. Te escribimos por WhatsApp o correo cuando tu pedido esté listo. Presenta tu número de pedido y tu cédula de identidad.</p></div>
+          </div></div></div>
+        </section>
+      </div>
+
+      <aside class="co__lado" data-con-lineas aria-labelledby="t-resumen">
+        <div class="caja">
+          <h2 class="caja__t" id="t-resumen">Resumen</h2>
+          <div class="res__fila"><span data-res-prod>Productos (3 packs)</span><span data-res-prod-v>$94.300</span></div>
+          <div class="res__fila"><span data-res-ent>Despacho a Temuco</span><span data-res-ent-v>$9.900</span></div>
+          <p class="res__tot">Total <b data-res-total aria-live="polite">$104.200</b></p>
+          <p class="res__iva">IVA incluido. Boleta o factura.</p>
+          <div class="res__envio" data-res-envio><p data-res-envio-txt aria-live="polite">Te faltan <b>$55.700</b> para el despacho gratis</p></div>
+          <button class="btn btn--comprar" type="button" data-ir-pagar>Ir a pagar</button>
+          <p class="res__sello"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pago seguro con Webpay</p>
+        </div>
+        <p class="res__dev">Tienes 15 días para devolver tu compra sin dar motivo. <a href="#">Ver política de cambios</a></p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+
+<!-- ===================== PIE ===================== -->
+<footer class="pie-co on-dark">
+  <div class="wrap foot__creditos">
+    <p>© 2026 Primoficio. Todos los derechos reservados.</p>
+    <p>Desarrollado por <a href="#">Delta Digital</a></p>
+  </div>
+</footer>
+
+<!-- ===================== WHATSAPP ===================== -->
+<a class="wa" id="whatsapp" href="#" aria-label="Escríbenos por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+</a>
+
+
+<script src="js/main.js"></script>
+<script src="js/compra.js"></script>
+</body>
+</html>

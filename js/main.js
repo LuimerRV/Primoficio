@@ -14,7 +14,7 @@ const sBtn=document.querySelector('[data-toggle-search]'),sForm=document.getElem
 sBtn.addEventListener('click',()=>{const o=!sForm.classList.contains('abierta');sForm.classList.toggle('abierta',o);sBtn.setAttribute('aria-expanded',o);if(o)sForm.querySelector('input').focus()});
 // WhatsApp en celular: no tapa los botones de la portada mientras están a la vista
 const wa=document.getElementById('whatsapp'),heroBtns=document.querySelector('.hero__btns');
-if('IntersectionObserver' in window){new IntersectionObserver(([e])=>{wa.classList.toggle('oculto',e.isIntersecting&&innerWidth<=860)}).observe(heroBtns)}
+if(heroBtns&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>{wa.classList.toggle('oculto',e.isIntersecting&&innerWidth<=860)}).observe(heroBtns)}
 // Entradas: cada bloque aparece una vez, al entrar en pantalla
 (()=>{const els=[...document.querySelectorAll('[data-rv]')];if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){els.forEach(e=>e.classList.add('in'));return}
 const io=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
@@ -36,12 +36,12 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 // Calculadora: las guías y los datos se dibujan sobre la foto una vez, al entrar en pantalla
 (()=>{const c=document.querySelector('.calc');if(!c)return;if(!('IntersectionObserver' in window)){c.classList.add('c-run');return}
 new IntersectionObserver((en,ob)=>{if(en[0].isIntersecting){c.classList.add('c-run');ob.disconnect()}},{threshold:.3}).observe(c)})();
-// Nota de datos de ejemplo: sigue al cursor sobre las opiniones
-(()=>{const g=document.querySelector('.opin__grid'),t=document.getElementById('opin-tip');if(!g||!t)return;
+// Notas de datos de ejemplo: siguen al cursor sobre el bloque que tiene data-tip (opiniones, grilla de productos)
+document.querySelectorAll('[data-tip]').forEach(g=>{const t=document.getElementById(g.dataset.tip);if(!t)return;
 let x=0,y=0,raf=0;const place=()=>{raf=0;const w=t.offsetWidth,h=t.offsetHeight;let l=x+18,tp=y+20;
 if(l+w>innerWidth-12)l=x-w-14;if(tp+h>innerHeight-12)tp=y-h-14;t.style.transform=`translate(${l}px,${tp}px)`};
 g.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;t.classList.add('on');if(!raf)raf=requestAnimationFrame(place)});
-g.addEventListener('pointerleave',()=>t.classList.remove('on'))})();
+g.addEventListener('pointerleave',()=>t.classList.remove('on'))});
 
 // Cómo comprar: el cambio de foto sigue el avance del scroll mientras la columna de la foto está fija.
 // Paso 1 hasta que la sección llega arriba; luego los pasos 2, 3 y 4 se reparten en tercios del tramo fijo.
@@ -61,9 +61,9 @@ const UMBRAL=150000,fmt=n=>'$'+n.toLocaleString('es-CL'),q=s=>c.querySelector(s)
 const ico={menos:'−',mas:'+',quitar:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
  mas2:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'};
 let lineas=[
- {id:'gp',nom:'Pack 10 guardapolvos rodón',img:'img/pack-guardapolvo-rodon.webp',med:'14 × 70 mm · 10 piezas de 2,40 m',pack:32900,pz:10,n:2,calc:'Calculado para 42 m + 10 % para cortes'},
- {id:'mp',nom:'Set marco de puerta',img:'img/set-marco-puerta.webp',med:'70 cm · 1 set',pack:28500,pz:1,n:1}];
-const sug=[{id:'cr',nom:'Pack 10 cuartos rodón',img:'img/pack-cuarto-rodon.webp',med:'18 × 18 mm · 10 piezas de 2,40 m',pack:18900,pz:10,n:1},
+ {id:'gp-rodon-64',nom:'Pack 10 guardapolvos rodón pino finger',img:'img/pack-guardapolvo-rodon.webp',med:'3/4 × 3″ · 11 × 64 mm · 10 piezas de 3 m',pack:32900,pz:10,n:2,calc:'Calculado para 54 m + 10 % para cortes'},
+ {id:'mp',nom:'Set marco de puerta recto pino finger',img:'img/set-marco-puerta.webp',med:'1½ × 4″ · 30 × 88 mm · 5,40 m',pack:28500,pz:1,n:1}];
+const sug=[{id:'cr',nom:'Pack 10 cuartos rodón pino finger',img:'img/pack-cuarto-rodon.webp',med:'1 × 1″ · 18 × 18 mm · 10 piezas de 3 m',pack:18900,pz:10,n:1},
  {id:'pi',nom:'Pack 4 polines impregnados',img:'img/pack-polines-impregnados.webp',med:'4" × 2,44 m · 4 piezas',pack:24900,pz:4,n:1}];
 const L=q('[data-c-lineas]');
 const filaHTML=l=>`<li class="linea" data-id="${l.id}"><div class="linea__foto"><img src="${l.img}" alt=""></div><div>
@@ -89,6 +89,11 @@ c.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;c
 let prev=null;const set=o=>{c.classList.toggle('abierto',o);c.setAttribute('aria-hidden',!o);de.classList.toggle('carro-on',o);
  if(o){prev=document.activeElement;setTimeout(()=>q('.carro__x').focus(),60)}else if(prev)prev.focus()};
 ab.addEventListener('click',e=>{e.preventDefault();set(true)});
+// Las fichas agregan productos con window.pfCarro.agregar({id,nom,img,med,pack,pz,n,calc}): suma a la línea si ya está y abre el carro
+window.pfCarro={agregar(x){const l=lineas.find(y=>y.id===x.id);
+ if(l){l.n+=x.n;if(x.calc)l.calc=x.calc;const li=L.querySelector(`[data-id="${x.id}"]`);if(li&&x.calc){const k=li.querySelector('.linea__calc');if(k)k.textContent=x.calc;else li.querySelector('.linea__med').insertAdjacentHTML('afterend',`<span class="linea__calc">${x.calc}</span>`)}}
+ else{lineas.push({...x});L.insertAdjacentHTML('beforeend',filaHTML(x));L.lastElementChild.classList.add('entra')}
+ totales();set(true)}};
 c.querySelectorAll('[data-close-carro]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();set(false)}));
 document.addEventListener('keydown',e=>{if(!c.classList.contains('abierto'))return;if(e.key==='Escape')set(false);
  if(e.key==='Tab'){const f=[...c.querySelectorAll('a[href],button:not([disabled])')].filter(x=>x.offsetParent);const a=f[0],z=f[f.length-1];

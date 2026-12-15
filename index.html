@@ -36,7 +36,7 @@
     <button class="search-btn" aria-label="Buscar" aria-expanded="false" aria-controls="buscador" data-toggle-search>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2D2F" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     </button>
-    <a class="cart" href="#" aria-label="Carro, 3 packs" aria-haspopup="dialog" aria-controls="carro" data-open-carro>
+    <a class="cart" href="carro.html" aria-label="Carro, 3 packs" data-open-carro>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2D2F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.3 10.6a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.5-1.2L21 8H6.1"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg>
     <span class="cart__n" aria-hidden="true">3</span></a>
   </div>
@@ -105,7 +105,7 @@
 </section>
 
 <!-- Opiniones de clientes (parte del bloque 2 · Beneficios) -->
-<section class="sec opin" aria-label="Opiniones de clientes">
+<section class="sec opin" data-fase-final aria-label="Opiniones de clientes">
   <div class="opin__tip" id="opin-tip" aria-hidden="true">Datos de ejemplo. En el sitio, nota, número y las 3 opiniones más recientes se leen de Google. El bloque aparece solo cuando existan opiniones.</div>
   <div class="wrap" style="position:relative">
     <div class="opin__grid" data-tip="opin-tip">
@@ -258,14 +258,14 @@
 <section class="subs" aria-labelledby="t-subs">
   <div class="subs__copy on-green">
     <h2 id="t-subs" data-rv>Guías de instalación y ofertas de temporada</h2>
-    <p data-rv style="--d:.1s">Déjanos tu correo y recibe $5.000 de descuento en tu primera compra sobre $50.000, más guías para medir, cortar e instalar y los packs de cada temporada.</p>
+    <p data-rv style="--d:.1s">Déjanos tu correo y recibe <span data-fase-final>$5.000 de descuento en tu primera compra sobre $50.000, más </span>guías para medir, cortar e instalar y los packs de cada temporada.</p>
     <form class="subs__form" data-rv style="--d:.2s" onsubmit="return false">
       <label class="sr-only" for="mail">Correo</label>
       <input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.cl">
       <button class="btn btn--blanco" type="submit">Suscribirme</button>
     </form>
     <p class="subs__legal" data-rv style="--d:0.3s">Al suscribirte, aceptas recibir correos de Primoficio con guías y ofertas. Puedes darte de baja cuando quieras desde el enlace de cada correo. Lee nuestra <a href="politica-de-privacidad.html">Política de privacidad</a>.</p>
-    <p class="subs__legal" data-rv style="--d:0.4s">Cupón de $5.000 para tu primera compra sobre $50.000 (IVA incluido, sin contar el despacho). Uno por persona, válido por 30 días desde que lo recibes. No se acumula con otros cupones. <a href="terminos-y-condiciones.html#bases-cupon">Ver bases</a>.</p>
+    <p class="subs__legal" data-fase-final data-rv style="--d:0.4s">Cupón de $5.000 para tu primera compra sobre $50.000 (IVA incluido, sin contar el despacho). Uno por persona, válido por 30 días desde que lo recibes. No se acumula con otros cupones. <a href="terminos-y-condiciones.html#bases-cupon">Ver bases</a>.</p>
   </div>
   <div class="subs__img">
     <div class="img"><img data-rv="img" src="img/suscripcion-manos.webp" srcset="img/suscripcion-manos-800.webp 800w, img/suscripcion-manos.webp 1400w" sizes="50vw" alt="Manos de un carpintero sosteniendo dos molduras de pino" width="1400" height="1400" loading="lazy" decoding="async"></div>

@@ -31,7 +31,7 @@ const ico={quitar:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" s
 const fila=l=>`<li class="cl" data-id="${l.id}">
   <div class="cl__foto"><img src="${l.img}" alt="" width="112" height="112"></div>
   <div><h3><a href="${l.href||'#'}">${l.nom}</a></h3><p class="cl__med">${l.med} · ${l.cont}</p>${l.calc?`<span class="cl__calc">${l.calc}</span>`:''}
-    <p class="cl__unit">${fmt(l.pack)} por pack${l.pz>1?` · ${fmt(Math.round(l.pack/l.pz))} por pieza`:''}</p></div>
+    <p class="cl__unit">${fmt(l.pack)} por ${l.unidad||'pack'}${l.pz>1?` · ${fmt(Math.round(l.pack/l.pz))} por pieza`:''}</p></div>
   <div class="cl__der"><div class="cl__acc"><div class="linea__q" role="group" aria-label="Cantidad de ${l.nom}"><button type="button" aria-label="Quitar un pack" data-menos ${l.n<=1?'disabled':''}>−</button><output aria-live="polite">${l.n}</output><button type="button" aria-label="Agregar un pack" data-mas>+</button></div>
     <button class="cl__quitar" type="button" aria-label="Quitar ${l.nom} del carro" data-quitar>${ico.quitar}</button></div>
     <p class="cl__sub">Subtotal<b>${fmt(l.pack*l.n)}</b></p></div></li>`;

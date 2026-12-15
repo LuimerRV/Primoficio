@@ -56,7 +56,25 @@ const pedir=()=>{if(!raf)raf=requestAnimationFrame(check)};
 check();addEventListener('scroll',pedir,{passive:true});addEventListener('resize',pedir)})();
 
 // Carro desplegable: se abre desde el ícono del carro. Datos de ejemplo; cantidades, subtotales, total y barra de despacho gratis se recalculan en vivo
+// Fase final (aún no vendida): carro desplegable con la barra «Te faltan $X para el despacho gratis». Para activarlo, poner true.
+// En false el ícono lleva a la página del carro, y «Agregar al carro» guarda el producto en la compra
+// (sessionStorage 'pf-compra', la misma que lee js/compra.js) y abre esa página.
+const PF_CARRO_DESPLEGABLE=false;
+const pfSinDesplegable=(ab,badge)=>{
+ const DEF=[{id:'gp-rodon-64',nom:'Pack 10 guardapolvos rodón pino finger',img:'img/pack-guardapolvo-rodon.webp',med:'3/4 × 3″ · 11 × 64 mm',cont:'10 piezas de 3 m',pack:32900,pz:10,n:2,calc:'Calculado para 54 m + 10 % para cortes',href:'guardapolvo-rodon.html'},
+  {id:'mp',nom:'Set marco de puerta recto pino finger',img:'img/set-marco-puerta.webp',med:'1½ × 4″ · 30 × 88 mm',cont:'1 set',pack:28500,pz:1,n:1,href:'#'}];
+ const leer=()=>{try{return JSON.parse(sessionStorage.getItem('pf-compra')||'{}')}catch(e){return {}}};
+ const np=(leer().lineas||DEF).reduce((a,l)=>a+l.n,0);
+ badge.textContent=np;badge.hidden=!np;ab.setAttribute('aria-label',np?`Carro, ${np===1?'1 pack':np+' packs'}`:'Carro');
+ window.pfCarro={agregar(x){const s=leer(),lin=s.lineas||DEF;
+  const m=/ · (\d+ piezas? de [\d,]+ m)$/.exec(x.med||''),med=x.cont?(x.med.endsWith(' · '+x.cont)?x.med.slice(0,-x.cont.length-3):x.med):m?x.med.slice(0,m.index):x.med,
+   cont=x.cont||(m?m[1]:x.pz>1?x.pz+' piezas':'1 unidad'),l=lin.find(y=>y.id===x.id);
+  if(l){l.n+=x.n;if(x.calc)l.calc=x.calc}
+  else lin.push({id:x.id,nom:x.nom,img:x.img,med,cont,pack:x.pack,pz:x.pz,n:x.n,calc:x.calc,unidad:x.unidad,href:x.href||'#'});
+  s.lineas=lin;sessionStorage.setItem('pf-compra',JSON.stringify(s));location.href=ab.getAttribute('href')}}};
 (()=>{const c=document.getElementById('carro');if(!c)return;const de=document.documentElement,ab=document.querySelector('[data-open-carro]'),badge=ab.querySelector('.cart__n');
+if(!PF_CARRO_DESPLEGABLE){c.remove();pfSinDesplegable(ab,badge);return}
+ab.setAttribute('aria-haspopup','dialog');ab.setAttribute('aria-controls','carro');
 const UMBRAL=150000,fmt=n=>'$'+n.toLocaleString('es-CL'),q=s=>c.querySelector(s);
 const ico={menos:'−',mas:'+',quitar:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
  mas2:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'};

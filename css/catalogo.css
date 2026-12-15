@@ -364,3 +364,44 @@
   .gal__main img,.pt__foto img,.fija,.faq summary svg,.calcu__res dd.cambia{transition:none;animation:none}
 }
 .ficha-guia{display:inline-block;margin-top:var(--s2)}
+
+/* ===================== FICHAS DE LAS OTRAS PLANTILLAS (2026-12-15) ===================== */
+/* Galería con una sola foto (las de ferramenta.cl): sin miniaturas */
+.gal--una .gal__main img{object-fit:contain;background:#fff}
+/* ¿Qué marco necesito? (puertas y marcos, documento 03b): mismo marco que la calculadora */
+.marco-f__tablas{display:grid;gap:12px}
+.marco-f table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--pf-borde);border-radius:8px;overflow:hidden}
+.marco-f caption{text-align:left;font-size:14px;font-weight:800;padding:0 0 8px}
+.marco-f th,.marco-f td{padding:12px 16px;text-align:left;font-size:15px;vertical-align:top}
+.marco-f tr+tr th,.marco-f tr+tr td{border-top:1px solid var(--pf-borde)}
+.marco-f th{font-weight:600;color:var(--pf-texto-secundario)}
+.marco-f td{width:30%;text-align:right;white-space:nowrap}
+.marco-f td .mono{font-size:15px;color:var(--pf-grafito)}
+/* Kit puerta y marco */
+.kit-f{margin-top:var(--s6)}
+.kit-f h2{font-size:clamp(28px,3vw,36px);margin-bottom:var(--s3)}
+.kit-f__c{display:grid;grid-template-columns:auto 1fr auto;gap:var(--s3);align-items:center;background:var(--pf-verde-suave);border-radius:var(--r);padding:12px var(--s3) 12px 12px}
+.kit-f__fotos{display:flex;align-items:center;gap:6px}
+.kit-f__fotos img{width:72px;height:72px;border-radius:8px;background:#fff;object-fit:contain}
+.kit-f__fotos span{font:800 18px var(--pf-font);color:var(--pf-verde-pino)}
+.kit-f h3{font-size:16px;letter-spacing:-.01em;margin-bottom:2px}
+.kit-f__txt>p:first-of-type{font-size:14px;line-height:1.5;color:var(--pf-texto-secundario)}
+.kit-f__txt .mono{font-size:13px;color:var(--pf-grafito)}
+.kit-f .btn--comprar{width:auto;min-height:44px;padding:0 18px;font-size:15px}
+.kit-f>.nota{margin-top:var(--s2)}
+.compl .compl__c+.nota,.info .nota{margin-top:var(--s2)}
+/* Aviso de productos impregnados (documento, Legal) */
+.aviso-imp{margin-top:12px;padding:14px 16px;border-radius:8px;background:#fff;border:1px solid var(--pf-borde);border-left:4px solid var(--pf-verde-pino);font-size:14px;line-height:1.55;color:var(--pf-texto-secundario)}
+/* Calculadora de cerco: tres campos en una fila */
+.calcu--cerco .campo{flex:1 1 150px}
+.calcu--cerco .campo--corto{flex:0 1 110px}
+.calcu--cerco .campo__in input{padding-right:36px}
+@media (max-width:600px){
+  .kit-f__c{grid-template-columns:1fr;padding:12px}
+  .kit-f .btn--comprar{width:100%}
+  .calcu--cerco .campo,.calcu--cerco .campo--corto{flex:1 1 100%}
+  .marco-f th,.marco-f td{padding:10px 12px;font-size:14px}
+}
+.info__desc p+p{margin-top:12px}
+.info .nota.nota--linea{font:600 12px/1.4 var(--pf-font);color:#6B4B0C;margin-top:var(--s2)}
+.faq__lista>.nota{margin-top:4px}

@@ -48,49 +48,74 @@ const fotos=$$('.gal__main img'),minis=$$('.gal__mini button');
 minis.forEach((b,i)=>b.addEventListener('click',()=>{fotos.forEach((x,j)=>x.classList.toggle('on',i===j));minis.forEach((x,j)=>x.setAttribute('aria-current',i===j))}));
 
 // Medida: cambia precio, medida, stock y especificación; la calculadora recalcula con los mismos metros
-let v=P.variantes.find(x=>x.id===f.querySelector('[name="medida"]:checked').value),cant=1;
+// Unidad de venta: pack por defecto; puerta, tablero… cuando viene de a 1 (sin precio por pieza)
+const U=P.unidad||['pack','packs'],deUno=P.piezas<=1;
+const LARGO=P.largo%1?P.largo.toFixed(2).replace('.',','):String(P.largo); // 3,20 m, no 3,2 m
+const marcada=f.querySelector('[name="medida"]:checked');
+let v=marcada?P.variantes.find(x=>x.id===marcada.value):P.variantes[0],cant=1;
 const pintarVariante=()=>{
   document.querySelectorAll('[data-v-med]').forEach(e=>e.textContent=v.med);
   document.querySelectorAll('[data-v-precio]').forEach(e=>e.textContent=pfFmt(v.pack));
   document.querySelectorAll('[data-v-pz]').forEach(e=>e.textContent=pfFmt(v.pack/P.piezas));
   $('[data-v-stock]').textContent=v.stock;
-  $('[data-v-stock-pl]').textContent=pfPl(v.stock,'pack disponible','packs disponibles');
+  $('[data-v-stock-pl]').textContent=pfPl(v.stock,U[0]+' disponible',U[1]+' disponibles');
   cant=Math.min(cant,v.stock);pintarCant();calcular()};
 $$('[name="medida"]').forEach(r=>r.addEventListener('change',()=>{v=P.variantes.find(x=>x.id===r.value);pintarVariante()}));
 
-// Cantidad (− 1 +) para quien no usa la calculadora
+// Cantidad (− 1 +) para quien no necesita la calculadora
 const qOut=$('[data-cant]'),qMenos=$('[data-cant-menos]'),qMas=$('[data-cant-mas]');
 const pintarCant=()=>{qOut.textContent=cant;qMenos.disabled=cant<=1;qMas.disabled=cant>=v.stock};
 qMenos.addEventListener('click',()=>{if(cant>1){cant--;pintarCant()}});
 qMas.addEventListener('click',()=>{if(cant<v.stock){cant++;pintarCant()}});
 
 const alCarro=(n,calc)=>{if(!window.pfCarro)return;
-  window.pfCarro.agregar({id:P.id+'-'+v.id,nom:P.nombre,img:P.img,med:`${v.med} · ${P.piezas} piezas de ${pfNum(P.largo)} m`,pack:v.pack,pz:P.piezas,n,calc})};
+  window.pfCarro.agregar({id:P.id+'-'+v.id,nom:P.nombre,img:P.img,med:deUno?v.med:v.med+' · '+P.piezas+' piezas de '+LARGO+' m',pack:v.pack,pz:P.piezas,n,calc,
+    cont:deUno?'1 '+U[0]:P.piezas+' piezas de '+LARGO+' m',unidad:deUno?U[0]:'pack',href:location.pathname.split('/').pop()})};
 $$('[data-agregar]').forEach(b=>b.addEventListener('click',()=>alCarro(cant)));
 
-// Calculadora lineal: metros (+10 % para cortes) → piezas del largo de la variante → packs
-const inp=$('#metros'),corte=$('#corte'),msg=$('[data-calc-msg]'),res=$('.calcu__res'),btn=$('[data-calc-btn]'),
-  oCub=$('[data-r-cubrir]'),oPz=$('[data-r-piezas]'),oPk=$('[data-r-packs]');
-const TOPE=500; // [tope que define Ferramenta]
+// Calculadoras (documento, Requerimientos 3):
+//  lineal     metros (+10 % para cortes) → piezas del largo de la variante → packs
+//  superficie m² (+10 %) ÷ (ancho útil × largo de la pieza) → piezas → packs
+//  cerco      polines = metros ÷ distancia, hacia arriba, + 1, y + 1 por cada portón → packs
+const C=P.calc||{tipo:'lineal'},inp=$('#metros'),corte=$('#corte'),dist=$('#dist'),port=$('#portones'),
+  msg=$('[data-calc-msg]'),res=$('.calcu__res'),btn=$('[data-calc-btn]'),oCub=$('[data-r-cubrir]'),oPz=$('[data-r-piezas]'),oPk=$('[data-r-packs]');
+const TOPE=C.tipo==='cerco'?2000:500; // [tope que define Ferramenta]
+const SOLO_NUM='Ingresa solo números, por ejemplo 24 o 24,5.';
 let nCalc=0,calcTxt='';
 const poner=(o,t)=>{if(o.textContent!==t){o.textContent=t;o.classList.remove('cambia');void o.offsetWidth;o.classList.add('cambia')}};
-const calcular=()=>{const raw=inp.value.trim().replace(/\s/g,''),txt=raw.replace(',','.');
-  msg.className='calcu__msg';inp.removeAttribute('aria-invalid');nCalc=0;
+const num=el=>{const raw=el.value.trim().replace(/\s/g,'');return{raw,ok:/^\d+([.,]\d+)?$/.test(raw),n:Number(raw.replace(',','.'))}};
+const calcular=()=>{if(!inp)return;
+  msg.className='calcu__msg';[inp,dist,port].forEach(e=>e&&e.removeAttribute('aria-invalid'));nCalc=0;
   const limpio=()=>{res.classList.add('vacio-res');poner(oCub,'—');poner(oPz,'—');poner(oPk,'—');btn.disabled=true;btn.textContent='Agregar packs al carro'};
-  if(!raw){limpio();msg.textContent=P.calc.sinDatos;return}
-  const m=Number(txt);
-  if(!/^\d+([.,]\d+)?$/.test(raw)||!isFinite(m)||m<=0){limpio();msg.classList.add('calcu__msg--error');inp.setAttribute('aria-invalid','true');
-    msg.textContent=m===0?'Ingresa los metros para calcular.':'Ingresa solo números, por ejemplo 24 o 24,5.';return}
-  if(m>TOPE){limpio();msg.innerHTML='Para obras de este tamaño te conviene cotizar con nosotros.<br><a class="btn btn--verde" href="#">Cotizar por WhatsApp</a>';return}
-  const cubrir=corte.checked?m*1.1:m,piezas=Math.ceil(cubrir/P.largo-1e-9),packs=Math.ceil(piezas/P.piezas),sobra=packs*P.piezas-piezas;
-  res.classList.remove('vacio-res');poner(oCub,pfNum(cubrir)+' m');poner(oPz,String(piezas));poner(oPk,String(packs));
-  calcTxt=`Calculado para ${pfNum(m)} m${corte.checked?' + 10 % para cortes':''}`;
+  const error=(el,t)=>{limpio();msg.classList.add('calcu__msg--error');el.setAttribute('aria-invalid','true');msg.textContent=t};
+  const a=num(inp);
+  if(!a.raw){limpio();msg.textContent=C.sinDatos;return}
+  if(!a.ok||!isFinite(a.n)||a.n<=0)return error(inp,a.n===0?'Ingresa los metros para calcular.':SOLO_NUM);
+  if(a.n>TOPE){limpio();msg.innerHTML='Para obras de este tamaño te conviene cotizar con nosotros.<br><a class="btn btn--verde" href="#">Cotizar por WhatsApp</a>';return}
+  let cubrir,piezas,uCub;
+  if(C.tipo==='cerco'){
+    const d=num(dist),pt=port.value.trim()===''?{ok:true,n:0}:num(port);
+    if(!d.ok||!(d.n>0))return error(dist,SOLO_NUM);
+    if(!pt.ok||!Number.isInteger(pt.n))return error(port,SOLO_NUM);
+    if(d.n>a.n)return error(dist,'La distancia entre polines no puede ser mayor que el largo del cerco.');
+    cubrir=a.n;piezas=Math.ceil(a.n/d.n-1e-9)+1+pt.n;uCub=pfNum(cubrir)+' m';
+    calcTxt='Calculado para '+pfNum(a.n)+' m de cerco, un polín cada '+pfNum(d.n)+' m'+(pt.n?', '+pt.n+' '+pfPl(pt.n,'portón','portones'):'');
+  }else{
+    const sup=C.tipo==='superficie',u=sup?'m²':'m',con=corte&&corte.checked;
+    cubrir=con?a.n*1.1:a.n;
+    piezas=Math.ceil(cubrir/(sup?v.util*P.largo:P.largo)-1e-9);uCub=pfNum(Math.round(cubrir*100)/100)+' '+u;
+    calcTxt='Calculado para '+pfNum(a.n)+' '+u+(con?' + 10 % para cortes':'');
+  }
+  const packs=Math.ceil(piezas/P.piezas),sobra=packs*P.piezas-piezas;
+  res.classList.remove('vacio-res');poner(oCub,uCub);poner(oPz,String(piezas));poner(oPk,String(packs));
   if(packs>v.stock){nCalc=v.stock;msg.classList.add('calcu__msg--error');
-    msg.textContent=`Necesitas ${packs} packs y hoy tenemos ${v.stock}. Agrega los ${v.stock} disponibles o escríbenos por WhatsApp.`}
-  else{nCalc=packs;msg.textContent=sobra?`Te ${pfPl(sobra,'sobra','sobran')} ${sobra} ${pfPl(sobra,'pieza','piezas')} de ${pfNum(P.largo)} m para reponer o para otro espacio de la casa.`:''}
-  btn.disabled=!nCalc;btn.textContent=`Agregar ${nCalc} ${pfPl(nCalc,'pack','packs')} al carro`};
-inp.addEventListener('input',calcular);corte.addEventListener('change',calcular);
-btn.addEventListener('click',()=>{if(nCalc)alCarro(nCalc,calcTxt)});
+    msg.textContent='Necesitas '+packs+' packs y hoy tenemos '+v.stock+'. Agrega los '+v.stock+' disponibles o escríbenos por WhatsApp.'}
+  else{nCalc=packs;
+    msg.textContent=!sobra?'':C.tipo==='cerco'?'Te '+pfPl(sobra,'sobra','sobran')+' '+sobra+' '+pfPl(sobra,'polín','polines')+' para reponer o para otro trabajo.'
+      :'Te '+pfPl(sobra,'sobra','sobran')+' '+sobra+' '+pfPl(sobra,'pieza','piezas')+' de '+LARGO+' m para reponer o para otro espacio de la casa.'}
+  btn.disabled=!nCalc;btn.textContent='Agregar '+nCalc+' '+pfPl(nCalc,'pack','packs')+' al carro'};
+[inp,dist,port].forEach(e=>e&&e.addEventListener('input',calcular));if(corte)corte.addEventListener('change',calcular);
+if(btn)btn.addEventListener('click',()=>{if(nCalc)alCarro(nCalc,calcTxt)});
 
 // Comuna: lista cerrada; la última opción ofrece cambiar a retiro
 const com=$('#comuna'),comMsg=$('[data-comuna-msg]');

@@ -38,7 +38,7 @@
     <button class="search-btn" aria-label="Buscar" aria-expanded="false" aria-controls="buscador" data-toggle-search>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2D2F" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     </button>
-    <a class="cart" href="#" aria-label="Carro, 3 packs" aria-haspopup="dialog" aria-controls="carro" data-open-carro>
+    <a class="cart" href="carro.html" aria-label="Carro, 3 packs" data-open-carro>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2D2F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.3 10.6a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.5-1.2L21 8H6.1"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg>
     <span class="cart__n" aria-hidden="true">3</span></a>
   </div>
@@ -87,7 +87,7 @@
       <h2 class="lado__t" id="t-cats-lado">Categorías</h2>
       <ul class="lado__lista">
         <li><a class="lado__cat lado__cat--on" href="molduras.html" aria-current="page"><span>Molduras</span><span class="mono">13</span></a>
-          <fieldset class="lado__tipos">
+          <fieldset class="lado__tipos" data-fase-final>
             <legend class="sr-only">Tipo de moldura</legend>
             <ul>
             <li><label class="lado__tipo"><input type="checkbox" value="guardapolvo" data-f="tipo"><span>Guardapolvo</span><span class="mono">2</span></label></li>
@@ -133,7 +133,7 @@
       </div>
     </div>
 
-    <div class="filtros" role="group" aria-label="Tipo de moldura">
+    <div class="filtros" data-fase-final role="group" aria-label="Tipo de moldura">
       <span class="filtros__t">Tipo de moldura</span>
       <button class="chip" type="button" aria-pressed="false" data-f-chip="tipo:guardapolvo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Guardapolvo <span class="mono">2</span></button>
       <button class="chip" type="button" aria-pressed="false" data-f-chip="tipo:cornisa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Cornisa <span class="mono">1</span></button>

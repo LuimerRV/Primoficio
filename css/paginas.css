@@ -437,3 +437,8 @@ h2{text-wrap:balance}
 .sg .res__fila{display:flex;justify-content:space-between;gap:var(--s2);font-size:15px;padding:6px 0}
 .sg .res__tot{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);margin-top:10px;padding-top:var(--s2);border-top:1px solid var(--pf-borde);font-size:18px;font-weight:800}
 .sg .res__iva{font-size:13px;color:var(--pf-texto-secundario);margin-top:6px}
+
+/* Numeración de las secciones legales por contador: si una sección se oculta, no queda un salto */
+.ay-txt{counter-reset:ay}
+.ay-sec{counter-increment:ay}
+.ay-n::before{content:counter(ay) "."}

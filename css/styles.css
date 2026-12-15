@@ -576,7 +576,7 @@ body.sin-notas .opin__tip{display:none}
 /* Las notas de diseño mantienen su tamaño aunque estén dentro de un párrafo de texto grande */
 p.nota.nota--linea{font-size:12px!important;line-height:1.4!important;color:#6B4B0C!important}
 
-/* Fase final (aún no vendida): opiniones y estrellas, cupón de bienvenida y filtros por categoría.
+/* Fase final (aún no vendida): opiniones y estrellas, cupón de bienvenida, filtros por categoría, selector de comuna en las fichas y kit puerta y marco.
    Para mostrarlos, borrar esta regla. El carro desplegable se activa con PF_CARRO_DESPLEGABLE en js/primoficio.js */
 [data-fase-final]{display:none!important}
 /* Con las opiniones ocultas, Compra por categoría recupera su espacio superior (en el HTML viene en 0 porque la precedían las opiniones) */

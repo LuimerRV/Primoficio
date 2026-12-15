@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscar · Primoficio</title>
+<meta name="description" content="Busca por producto o medida: guardapolvo, 2 × 4, puerta 80…">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="primoficio_icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="primoficio_icono_180.png">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/catalogo.css">
+<link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+<a class="sr-only" href="#contenido">Saltar al contenido</a>
+
+<!-- ===================== BARRA SUPERIOR ===================== -->
+<div class="topbar on-dark">
+  <span class="larga">Despacho gratis sobre $150.000 · Retiro en planta Lautaro</span>
+  <span class="corta">Despacho gratis sobre $150.000 · Retiro en Lautaro</span>
+</div>
+
+<!-- ===================== CABECERA ===================== -->
+<header class="hdr">
+  <div class="wrap hdr__row">
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer" data-open-drawer>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2D2F" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Primoficio, inicio">
+      <img src="img/logo/primoficio_logo_principal.svg" alt="Primoficio" width="150" height="42">
+      <span class="brand__bajada">Madera con oficio</span>
+    </a>
+    <form class="search" role="search" id="buscador" action="buscar.html">
+      <label class="sr-only" for="q">Buscar</label>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5E6467" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" name="q" type="search" placeholder="Busca por producto o medida: guardapolvo, 2 × 4, puerta 80…">
+    </form>
+    <button class="search-btn" aria-label="Buscar" aria-expanded="false" aria-controls="buscador" data-toggle-search>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2D2F" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <a class="cart" href="#" aria-label="Carro, 3 packs" aria-haspopup="dialog" aria-controls="carro" data-open-carro>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2D2F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.3 10.6a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.5-1.2L21 8H6.1"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg>
+    <span class="cart__n" aria-hidden="true">3</span></a>
+  </div>
+  <nav class="nav" aria-label="Categorías">
+    <ul class="wrap">
+      <li><a href="molduras.html">Molduras</a></li>
+      <li><a href="puertas-y-marcos.html">Puertas y marcos</a></li>
+      <li><a href="tableros.html">Tableros</a></li>
+      <li><a href="madera-dimensionada.html">Madera dimensionada</a></li>
+      <li><a href="polines.html">Polines</a></li>
+      <li class="sep"><a href="despacho-y-retiro.html">Despacho y retiro</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__bg" data-close-drawer></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menú">
+    <div class="drawer__top">
+      <img src="img/logo/primoficio_logo_principal.svg" alt="Primoficio" width="124">
+      <button class="menu-btn" style="display:grid" aria-label="Cerrar menú" data-close-drawer>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2D2F" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <ul>
+      <li><a href="molduras.html">Molduras</a></li>
+      <li><a href="puertas-y-marcos.html">Puertas y marcos</a></li>
+      <li><a href="tableros.html">Tableros</a></li>
+      <li><a href="madera-dimensionada.html">Madera dimensionada</a></li>
+      <li><a href="polines.html">Polines</a></li>
+      <li class="sep"><a href="despacho-y-retiro.html">Despacho y retiro</a></li>
+    </ul>
+  </div>
+</div>
+
+<main id="contenido">
+<section class="bus-cab" aria-labelledby="t-bus">
+  <div class="wrap">
+    <h1 id="t-bus" data-bus-titulo data-rv>Busca por producto o medida</h1>
+    <form class="bus-campo" action="buscar.html" role="search" data-rv style="--d:.08s">
+      <label class="sr-only" for="q-pag">Buscar</label>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q-pag" name="q" type="search" autocomplete="off" placeholder="Busca por producto o medida: guardapolvo, 2 × 4, puerta 80…" data-bus-q>
+      <button class="btn btn--verde" type="submit">Buscar</button>
+    </form>
+  </div>
+</section>
+
+<section class="sec bus-res" aria-label="Resultados" data-bus>
+  <div class="wrap">
+    <div class="bus-barra" data-bus-barra hidden>
+      <p class="bus-n mono" data-bus-n aria-live="polite"></p>
+      <div class="chips bus-chips" role="group" aria-label="Filtrar por categoría" data-bus-chips></div>
+    </div>
+    <div class="grilla bus-grilla" data-bus-grilla>
+      <article class="pt" data-cat="Molduras" data-buscar="Pack 10 guardapolvos rodón pino finger Molduras / Guardapolvo 10 piezas de 3 m guardapolvo 3/4 × 2″ 3/4 × 3″ 11 × 41 mm 11 × 64 mm Molduras" hidden data-f-tipo="guardapolvo" data-precio="24900" data-stock="18">
+        <div class="pt__foto"><img src="img/prod-guardapolvo-rodon.webp" alt="Guardapolvo de perfil rodón en pino finger joint" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">2 medidas</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Molduras / Guardapolvo</p>
+          <h3><a href="guardapolvo-rodon.html">Pack 10 guardapolvos rodón pino finger</a></h3>
+          <p class="pt__med">10 piezas de 3 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio">Desde <b>$24.900</b> por pack<span class="pt__pz">$2.490 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="guardapolvo-rodon.html" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Molduras" data-buscar="Pack 10 guardapolvos chaflán cantería pino finger Molduras / Guardapolvo 10 piezas de 3 m guardapolvo Molduras" hidden data-f-tipo="guardapolvo" data-precio="24900" data-stock="12">
+        <div class="pt__foto"><img src="img/prod-guardapolvo-chaflan.webp" alt="Guardapolvo de perfil chaflán cantería en pino finger joint" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">2 medidas</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Molduras / Guardapolvo</p>
+          <h3><a href="#">Pack 10 guardapolvos chaflán cantería pino finger</a></h3>
+          <p class="pt__med">10 piezas de 3 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio">Desde <b>$24.900</b> por pack<span class="pt__pz">$2.490 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Molduras" data-buscar="Pack 10 cuartos rodón pino finger Molduras / Cuarto rodón 10 piezas de 3 m cuarto  1 × 1″ 18 × 18 mm Molduras" hidden data-f-tipo="cuarto" data-precio="12900" data-stock="25">
+        <div class="pt__foto"><img src="img/prod-cuarto-rodon.webp" alt="Cuarto rodón de pino finger joint" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">2 medidas</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Molduras / Cuarto rodón</p>
+          <h3><a href="#">Pack 10 cuartos rodón pino finger</a></h3>
+          <p class="pt__med">10 piezas de 3 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio">Desde <b>$12.900</b> por pack<span class="pt__pz">$1.290 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Molduras" data-buscar="Pack 10 cornisas pino finger Molduras / Cornisa 10 piezas de 3 m cornisa Molduras" hidden data-f-tipo="cornisa" data-precio="26900" data-stock="9">
+        <div class="pt__foto"><img src="img/prod-cornisa.webp" alt="Cornisa de pino finger joint" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">1 medida</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Molduras / Cornisa</p>
+          <h3><a href="#">Pack 10 cornisas pino finger</a></h3>
+          <p class="pt__med">10 piezas de 3 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio"><b>$26.900</b> por pack<span class="pt__pz">$2.690 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Molduras" data-buscar="Pack 10 junquillos pino finger Molduras / Junquillo 10 piezas de 3 m junquillo Molduras" hidden data-f-tipo="junquillo" data-precio="13900" data-stock="30">
+        <div class="pt__foto"><img src="img/prod-junquillo.webp" alt="Junquillo de pino finger joint" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">1 medida</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Molduras / Junquillo</p>
+          <h3><a href="#">Pack 10 junquillos pino finger</a></h3>
+          <p class="pt__med">10 piezas de 3 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio"><b>$13.900</b> por pack<span class="pt__pz">$1.390 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Molduras" data-buscar="Pack 10 medias cañas pino finger Molduras / Media caña 10 piezas de 3 m mediacana Molduras" hidden data-f-tipo="mediacana" data-precio="15900" data-stock="14">
+        <div class="pt__foto"><img src="img/prod-media-cana.webp" alt="Media caña de pino finger joint" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">2 medidas</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Molduras / Media caña</p>
+          <h3><a href="#">Pack 10 medias cañas pino finger</a></h3>
+          <p class="pt__med">10 piezas de 3 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio">Desde <b>$15.900</b> por pack<span class="pt__pz">$1.590 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Molduras" data-buscar="Pack 10 pilastras pino finger Molduras / Pilastra 10 piezas de 3 m pilastra Molduras" hidden data-f-tipo="pilastra" data-precio="21900" data-stock="11">
+        <div class="pt__foto"><img src="img/prod-pilastra.webp" alt="Pilastra de pino finger joint" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">1 medida</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Molduras / Pilastra</p>
+          <h3><a href="#">Pack 10 pilastras pino finger</a></h3>
+          <p class="pt__med">10 piezas de 3 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio"><b>$21.900</b> por pack<span class="pt__pz">$2.190 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Molduras" data-buscar="Pack 10 cubrejuntas chaflán pino finger Molduras / Cubrejunta 10 piezas de 3 m cubrejunta Molduras" hidden data-f-tipo="cubrejunta" data-precio="12900" data-stock="20">
+        <div class="pt__foto"><img src="img/prod-cubrejunta-chaflan.webp" alt="Cubrejunta chaflán de pino finger joint" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">1 medida</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Molduras / Cubrejunta</p>
+          <h3><a href="#">Pack 10 cubrejuntas chaflán pino finger</a></h3>
+          <p class="pt__med">10 piezas de 3 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio"><b>$12.900</b> por pack<span class="pt__pz">$1.290 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Molduras" data-buscar="Pack 10 esquineros pino finger Molduras / Esquinero 10 piezas de 3 m esquinero Molduras" hidden data-f-tipo="esquinero" data-precio="19900" data-stock="3">
+        <div class="pt__foto"><img src="img/prod-esquinero.webp" alt="Esquinero de pino finger joint" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">1 medida</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Molduras / Esquinero</p>
+          <h3><a href="#">Pack 10 esquineros pino finger</a></h3>
+          <p class="pt__med">10 piezas de 3 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio"><b>$19.900</b> por pack<span class="pt__pz">$1.990 por pieza</span></p>
+          <p class="pt__stock pt__stock--bajo">Quedan 3</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Molduras" data-buscar="Pack 10 barras de cortina pino finger Molduras / Escaleras y otros 10 piezas de 3 m escaleras Molduras" hidden data-f-tipo="escaleras" data-precio="27900" data-stock="8">
+        <div class="pt__foto"><img src="img/prod-barra-cortina.webp" alt="Barra de cortina redonda de pino finger joint" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">1 medida</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Molduras / Escaleras y otros</p>
+          <h3><a href="#">Pack 10 barras de cortina pino finger</a></h3>
+          <p class="pt__med">10 piezas de 3 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio"><b>$27.900</b> por pack<span class="pt__pz">$2.790 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Molduras" data-buscar="Pilar de inicio pino finger Molduras / Escaleras y otros 1 pieza de 1,20 m escaleras Molduras" hidden data-f-tipo="escaleras" data-precio="14900" data-stock="6">
+        <div class="pt__foto"><img src="img/prod-pilar.webp" alt="Pilar de inicio torneado de pino finger joint" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">1 medida</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Molduras / Escaleras y otros</p>
+          <h3><a href="#">Pilar de inicio pino finger</a></h3>
+          <p class="pt__med">1 pieza de 1,20 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio"><b>$14.900</b> por pilar</p>
+          <p class="pt__stock">En stock</p>
+          <button class="btn btn--comprar pt__btn" type="button" data-compl="{&quot;id&quot;: &quot;pilar&quot;, &quot;nom&quot;: &quot;Pilar de inicio pino finger&quot;, &quot;img&quot;: &quot;img/prod-pilar.webp&quot;, &quot;med&quot;: &quot;1,20 m · 1 pilar&quot;, &quot;pack&quot;: 14900, &quot;pz&quot;: 1}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar al carro</button>
+        </div>
+      </article>
+      <article class="pt" data-cat="Molduras" data-buscar="Pasamano pino finger Molduras / Escaleras y otros 1 pieza de 3 m escaleras Molduras" hidden data-f-tipo="escaleras" data-precio="12900" data-stock="10">
+        <div class="pt__foto"><img src="img/prod-pasamano.webp" alt="Pasamano de pino finger joint" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">1 medida</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Molduras / Escaleras y otros</p>
+          <h3><a href="#">Pasamano pino finger</a></h3>
+          <p class="pt__med">1 pieza de 3 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio"><b>$12.900</b> por pasamano</p>
+          <p class="pt__stock">En stock</p>
+          <button class="btn btn--comprar pt__btn" type="button" data-compl="{&quot;id&quot;: &quot;pasamano&quot;, &quot;nom&quot;: &quot;Pasamano pino finger&quot;, &quot;img&quot;: &quot;img/prod-pasamano.webp&quot;, &quot;med&quot;: &quot;3 m · 1 pasamano&quot;, &quot;pack&quot;: 12900, &quot;pz&quot;: 1}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar al carro</button>
+        </div>
+      </article>
+      <article class="pt" data-cat="Puertas y marcos" data-buscar="Puerta exterior sólida Donna pino Oregón Puertas y marcos / Puerta exterior 80–90 × 200 cm puerta 80 85 90 e × terior Puertas y marcos" hidden data-f-tipo="puerta" data-f-ancho="80 85 90" data-f-uso="exterior" data-precio="189900" data-stock="4">
+        <div class="pt__foto"><img src="img/prod-puerta-donna.webp" alt="Puerta exterior sólida Donna de pino Oregón" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">3 medidas</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Puertas y marcos / Puerta exterior</p>
+          <h3><a href="#">Puerta exterior sólida Donna pino Oregón</a></h3>
+          <p class="pt__med">80–90 × 200 cm</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio">Desde <b>$189.900</b> por puerta</p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Elegir medida<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Puertas y marcos" data-buscar="Puerta exterior sólida Milán pino radiata Puertas y marcos / Puerta exterior 70–90 × 200 cm puerta 70 75 80 85 90 e × terior Puertas y marcos" hidden data-f-tipo="puerta" data-f-ancho="70 75 80 85 90" data-f-uso="exterior" data-precio="129900" data-stock="12">
+        <div class="pt__foto"><img src="img/prod-puerta-milan.webp" alt="Puerta exterior sólida Milán de pino radiata" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">5 medidas</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Puertas y marcos / Puerta exterior</p>
+          <h3><a href="#">Puerta exterior sólida Milán pino radiata</a></h3>
+          <p class="pt__med">70–90 × 200 cm</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio">Desde <b>$129.900</b> por puerta</p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Elegir medida<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Puertas y marcos" data-buscar="Puerta exterior sólida Torino pino radiata Puertas y marcos / Puerta exterior 75–85 × 200 cm puerta 75 80 85 e × terior Puertas y marcos" hidden data-f-tipo="puerta" data-f-ancho="75 80 85" data-f-uso="exterior" data-precio="139900" data-stock="7">
+        <div class="pt__foto"><img src="img/prod-puerta-torino.webp" alt="Puerta exterior sólida Torino de pino radiata" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">3 medidas</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Puertas y marcos / Puerta exterior</p>
+          <h3><a href="#">Puerta exterior sólida Torino pino radiata</a></h3>
+          <p class="pt__med">75–85 × 200 cm</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio">Desde <b>$139.900</b> por puerta</p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Elegir medida<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Puertas y marcos" data-buscar="Puerta interior Pompeya HDF 6 paneles Puertas y marcos / Puerta interior 60–80 × 200 cm puerta 60 70 75 80 interior Puertas y marcos" hidden data-f-tipo="puerta" data-f-ancho="60 70 75 80" data-f-uso="interior" data-precio="59900" data-stock="20">
+        <div class="pt__foto"><img src="img/prod-puerta-pompeya.webp" alt="Puerta interior Pompeya de HDF con 6 paneles" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">4 medidas</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Puertas y marcos / Puerta interior</p>
+          <h3><a href="#">Puerta interior Pompeya HDF 6 paneles</a></h3>
+          <p class="pt__med">60–80 × 200 cm</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio">Desde <b>$59.900</b> por puerta</p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Elegir medida<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Puertas y marcos" data-buscar="Puerta interior de placa terciado Puertas y marcos / Puerta interior 60–80 × 200 cm puerta 60 65 70 75 80 interior Puertas y marcos" hidden data-f-tipo="puerta" data-f-ancho="60 65 70 75 80" data-f-uso="interior" data-precio="39900" data-stock="30">
+        <div class="pt__foto"><img src="img/prod-puerta-placa-terciado.webp" alt="Puerta interior de placa terciado" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">5 medidas</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Puertas y marcos / Puerta interior</p>
+          <h3><a href="#">Puerta interior de placa terciado</a></h3>
+          <p class="pt__med">60–80 × 200 cm</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio">Desde <b>$39.900</b> por puerta</p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Elegir medida<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Puertas y marcos" data-buscar="Set marco de puerta recto pino finger Puertas y marcos / Marco 5,40 m por set marco 60 65 70 75 80 85 90 interior e × terior Puertas y marcos" hidden data-f-tipo="marco" data-f-ancho="60 65 70 75 80 85 90" data-f-uso="interior exterior" data-precio="28500" data-stock="15">
+        <div class="pt__foto"><img src="img/prod-set-marco.webp" alt="Set de marco de puerta recto en pino finger joint" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">5 medidas</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Puertas y marcos / Marco</p>
+          <h3><a href="#">Set marco de puerta recto pino finger</a></h3>
+          <p class="pt__med">5,40 m por set</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio">Desde <b>$28.500</b> por set</p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Elegir medida<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Tableros" data-buscar="Tablero pino finger joint 18 mm Tableros / Tablero 1,02 × 2,44 m · 18 mm Tableros" hidden data-precio="49900" data-stock="9">
+        <div class="pt__foto"><img src="img/prod-tablero-finger.webp" alt="Tablero de pino finger joint de 18 mm" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">1 medida</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Tableros / Tablero</p>
+          <h3><a href="#">Tablero pino finger joint 18 mm</a></h3>
+          <p class="pt__med">1,02 × 2,44 m · 18 mm</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio"><b>$49.900</b> por tablero</p>
+          <p class="pt__stock">En stock</p>
+          <button class="btn btn--comprar pt__btn" type="button" data-compl="{&quot;id&quot;: &quot;tablero-finger&quot;, &quot;nom&quot;: &quot;Tablero pino finger joint 18 mm&quot;, &quot;img&quot;: &quot;img/prod-tablero-finger.webp&quot;, &quot;med&quot;: &quot;1,02 × 2,44 m · 18 mm · 1 tablero&quot;, &quot;pack&quot;: 49900, &quot;pz&quot;: 1}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar al carro</button>
+        </div>
+      </article>
+      <article class="pt" data-cat="Madera dimensionada" data-buscar="Pack 6 piezas pino dimensionado impregnado Madera dimensionada / Pino dimensionado 6 piezas de 3,20 m dimensionada 2 × 2 2 × 3 2 × 4 2 × 6 impregnado Madera dimensionada" hidden data-f-linea="dimensionada" data-f-escuadria="2x2 2x3 2x4 2x6" data-f-tratamiento="impregnado" data-precio="21900" data-stock="22">
+        <div class="pt__foto"><img src="img/prod-pino-impregnado.webp" alt="Pack de pino dimensionado impregnado" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">4 medidas</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Madera dimensionada / Pino dimensionado</p>
+          <h3><a href="#">Pack 6 piezas pino dimensionado impregnado</a></h3>
+          <p class="pt__med">6 piezas de 3,20 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio">Desde <b>$21.900</b> por pack<span class="pt__pz">$3.650 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Madera dimensionada" data-buscar="Pack 6 piezas pino cepillado seco Madera dimensionada / Pino dimensionado 6 piezas de 3,20 m dimensionada 2 × 2 2 × 3 2 × 4 2 × 6 seco Madera dimensionada" hidden data-f-linea="dimensionada" data-f-escuadria="2x2 2x3 2x4 2x6" data-f-tratamiento="seco" data-precio="23900" data-stock="16">
+        <div class="pt__foto"><img src="img/prod-pino-cepillado.webp" alt="Pack de pino cepillado seco" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">4 medidas</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Madera dimensionada / Pino dimensionado</p>
+          <h3><a href="#">Pack 6 piezas pino cepillado seco</a></h3>
+          <p class="pt__med">6 piezas de 3,20 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio">Desde <b>$23.900</b> por pack<span class="pt__pz">$3.983 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Madera dimensionada" data-buscar="Pack 10 pisos machihembrados secos Madera dimensionada / Revestimientos 10 piezas de 3,20 m revestimientos 1 × 4 1 × 5 seco Madera dimensionada" hidden data-f-linea="revestimientos" data-f-escuadria="1x4 1x5" data-f-tratamiento="seco" data-precio="32900" data-stock="14">
+        <div class="pt__foto"><img src="img/prod-piso-machihembrado.webp" alt="Piso machihembrado de pino seco" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">2 medidas</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Madera dimensionada / Revestimientos</p>
+          <h3><a href="#">Pack 10 pisos machihembrados secos</a></h3>
+          <p class="pt__med">10 piezas de 3,20 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio">Desde <b>$32.900</b> por pack<span class="pt__pz">$3.290 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Madera dimensionada" data-buscar="Pack 10 cielos machihembrados secos Madera dimensionada / Revestimientos 10 piezas de 3,20 m revestimientos 1 × 4 seco Madera dimensionada" hidden data-f-linea="revestimientos" data-f-escuadria="1x4" data-f-tratamiento="seco" data-precio="24900" data-stock="18">
+        <div class="pt__foto"><img src="img/prod-cielo-machihembrado.webp" alt="Cielo machihembrado de pino seco" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">1 medida</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Madera dimensionada / Revestimientos</p>
+          <h3><a href="#">Pack 10 cielos machihembrados secos</a></h3>
+          <p class="pt__med">10 piezas de 3,20 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio"><b>$24.900</b> por pack<span class="pt__pz">$2.490 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Madera dimensionada" data-buscar="Pack 10 machihembrados chaflán secos Madera dimensionada / Revestimientos 10 piezas de 3,20 m revestimientos 1 × 4 1 × 5 seco Madera dimensionada" hidden data-f-linea="revestimientos" data-f-escuadria="1x4 1x5" data-f-tratamiento="seco" data-precio="26900" data-stock="9">
+        <div class="pt__foto"><img src="img/prod-machihembrado-forro.webp" alt="Machihembrado de pino seco" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">2 medidas</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Madera dimensionada / Revestimientos</p>
+          <h3><a href="#">Pack 10 machihembrados chaflán secos</a></h3>
+          <p class="pt__med">10 piezas de 3,20 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio">Desde <b>$26.900</b> por pack<span class="pt__pz">$2.690 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Madera dimensionada" data-buscar="Pack 10 tinglados secos Madera dimensionada / Revestimientos 10 piezas de 3,20 m revestimientos 1 × 6 seco Madera dimensionada" hidden data-f-linea="revestimientos" data-f-escuadria="1x6" data-f-tratamiento="seco" data-precio="29900" data-stock="11">
+        <div class="pt__foto"><img src="img/prod-tinglado-seco.webp" alt="Tinglado de pino seco" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">1 medida</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Madera dimensionada / Revestimientos</p>
+          <h3><a href="#">Pack 10 tinglados secos</a></h3>
+          <p class="pt__med">10 piezas de 3,20 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio"><b>$29.900</b> por pack<span class="pt__pz">$2.990 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Madera dimensionada" data-buscar="Pack 10 forros cabaña secos Madera dimensionada / Revestimientos 10 piezas de 3,20 m revestimientos 1 × 5 1 × 6 seco Madera dimensionada" hidden data-f-linea="revestimientos" data-f-escuadria="1x5 1x6" data-f-tratamiento="seco" data-precio="28900" data-stock="3">
+        <div class="pt__foto"><img src="img/prod-forro-cabana-seco.webp" alt="Forro cabaña de pino seco" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">2 medidas</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Madera dimensionada / Revestimientos</p>
+          <h3><a href="#">Pack 10 forros cabaña secos</a></h3>
+          <p class="pt__med">10 piezas de 3,20 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio">Desde <b>$28.900</b> por pack<span class="pt__pz">$2.890 por pieza</span></p>
+          <p class="pt__stock pt__stock--bajo">Quedan 3</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Madera dimensionada" data-buscar="Pack 10 tinglados impregnados Madera dimensionada / Revestimientos 10 piezas de 3,20 m revestimientos 1 × 6 impregnado Madera dimensionada" hidden data-f-linea="revestimientos" data-f-escuadria="1x6" data-f-tratamiento="impregnado" data-precio="31900" data-stock="13">
+        <div class="pt__foto"><img src="img/prod-tinglado-impregnado.webp" alt="Tinglado de pino impregnado" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">1 medida</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Madera dimensionada / Revestimientos</p>
+          <h3><a href="#">Pack 10 tinglados impregnados</a></h3>
+          <p class="pt__med">10 piezas de 3,20 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio"><b>$31.900</b> por pack<span class="pt__pz">$3.190 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Madera dimensionada" data-buscar="Pack 10 forros cabaña impregnados Madera dimensionada / Revestimientos 10 piezas de 3,20 m revestimientos 1 × 6 impregnado Madera dimensionada" hidden data-f-linea="revestimientos" data-f-escuadria="1x6" data-f-tratamiento="impregnado" data-precio="30900" data-stock="8">
+        <div class="pt__foto"><img src="img/prod-forro-cabana-impregnado.webp" alt="Forro cabaña de pino impregnado" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">1 medida</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Madera dimensionada / Revestimientos</p>
+          <h3><a href="#">Pack 10 forros cabaña impregnados</a></h3>
+          <p class="pt__med">10 piezas de 3,20 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio"><b>$30.900</b> por pack<span class="pt__pz">$3.090 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Madera dimensionada" data-buscar="Pack 10 cielos pino finger joint Madera dimensionada / Revestimientos 10 piezas de 3 m revestimientos 1 × 4 seco Madera dimensionada" hidden data-f-linea="revestimientos" data-f-escuadria="1x4" data-f-tratamiento="seco" data-precio="27900" data-stock="15">
+        <div class="pt__foto"><img src="img/prod-cielo-finger.webp" alt="Cielo de pino finger joint" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">1 medida</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Madera dimensionada / Revestimientos</p>
+          <h3><a href="#">Pack 10 cielos pino finger joint</a></h3>
+          <p class="pt__med">10 piezas de 3 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio"><b>$27.900</b> por pack<span class="pt__pz">$2.790 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Polines" data-buscar="Pack 10 rolletes impregnados Polines / Rollete 10 piezas de 2,20 m 80 110 120 220 Polines" hidden data-f-diametro="80 110 120" data-f-largo="220" data-precio="19900" data-stock="25">
+        <div class="pt__foto"><img src="img/prod-rollete.webp" alt="Rollete de pino impregnado" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">3 medidas</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Polines / Rollete</p>
+          <h3><a href="#">Pack 10 rolletes impregnados</a></h3>
+          <p class="pt__med">10 piezas de 2,20 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio">Desde <b>$19.900</b> por pack<span class="pt__pz">$1.990 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="pt" data-cat="Polines" data-buscar="Pack 4 polines impregnados Polines / Polín 4 piezas de 2,40 m 135 145 165 180 195 240 240 Polines" hidden data-f-diametro="135 145 165 180 195 240" data-f-largo="240" data-precio="24900" data-stock="19">
+        <div class="pt__foto"><img src="img/prod-polin.webp" alt="Polín de pino impregnado" width="800" height="800" loading="lazy" decoding="async"><span class="pt__nmed mono">6 medidas</span></div>
+        <div class="pt__info">
+          <p class="pt__ruta">Polines / Polín</p>
+          <h3><a href="#">Pack 4 polines impregnados</a></h3>
+          <p class="pt__med">4 piezas de 2,40 m</p>
+        </div>
+        <div class="pt__compra">
+          <p class="pt__precio">Desde <b>$24.900</b> por pack<span class="pt__pz">$6.225 por pieza</span></p>
+          <p class="pt__stock">En stock</p>
+          <a class="btn btn--verde pt__btn" href="#" tabindex="-1" aria-hidden="true">Ver y calcular<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="bus-vacio" data-bus-vacio hidden>
+      <div class="bus-vacio__txt">
+        <p class="bus-vacio__sug">Prueba con la medida en pulgadas (<a href="buscar.html?q=2%20x%204">2 × 4</a>) o con el nombre de la pieza (<a href="buscar.html?q=guardapolvo">guardapolvo</a>). ¿No lo ves? Escríbenos por WhatsApp.</p>
+        <a class="btn btn--verde" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Escríbenos por WhatsApp</a>
+      </div>
+      <div class="bus-cats">
+        <a class="bus-cat" href="molduras.html"><img src="img/cat-molduras-pp.webp" alt="" width="400" height="320" loading="lazy" decoding="async"><span>Molduras</span></a>
+        <a class="bus-cat" href="puertas-y-marcos.html"><img src="img/cat-puertas-marcos-pp.webp" alt="" width="400" height="320" loading="lazy" decoding="async"><span>Puertas y marcos</span></a>
+        <a class="bus-cat" href="tableros.html"><img src="img/cat-tableros-pp.webp" alt="" width="400" height="320" loading="lazy" decoding="async"><span>Tableros</span></a>
+        <a class="bus-cat" href="madera-dimensionada.html"><img src="img/cat-madera-dimensionada-pp.webp" alt="" width="400" height="320" loading="lazy" decoding="async"><span>Madera dimensionada</span></a>
+        <a class="bus-cat" href="polines.html"><img src="img/cat-polines-pp.webp" alt="" width="400" height="320" loading="lazy" decoding="async"><span>Polines</span></a>
+      </div>
+    </div>
+
+    <div class="bus-inicio" data-bus-inicio hidden>
+      <div class="chips"><a class="chip" href="buscar.html?q=guardapolvo">guardapolvo</a> <a class="chip" href="buscar.html?q=2 x 4">2 × 4</a> <a class="chip" href="buscar.html?q=puerta 80">puerta 80</a></div>
+      <div class="bus-cats">
+        <a class="bus-cat" href="molduras.html"><img src="img/cat-molduras-pp.webp" alt="" width="400" height="320" loading="lazy" decoding="async"><span>Molduras</span></a>
+        <a class="bus-cat" href="puertas-y-marcos.html"><img src="img/cat-puertas-marcos-pp.webp" alt="" width="400" height="320" loading="lazy" decoding="async"><span>Puertas y marcos</span></a>
+        <a class="bus-cat" href="tableros.html"><img src="img/cat-tableros-pp.webp" alt="" width="400" height="320" loading="lazy" decoding="async"><span>Tableros</span></a>
+        <a class="bus-cat" href="madera-dimensionada.html"><img src="img/cat-madera-dimensionada-pp.webp" alt="" width="400" height="320" loading="lazy" decoding="async"><span>Madera dimensionada</span></a>
+        <a class="bus-cat" href="polines.html"><img src="img/cat-polines-pp.webp" alt="" width="400" height="320" loading="lazy" decoding="async"><span>Polines</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===================== CARRO DESPLEGABLE ===================== -->
+<div class="carro" id="carro" aria-hidden="true">
+  <div class="carro__bg" data-close-carro></div>
+  <div class="carro__panel" role="dialog" aria-modal="true" aria-labelledby="t-carro">
+    <div class="carro__cab">
+      <h2 id="t-carro">Tu carro <span data-c-npacks>3 packs</span></h2>
+      <div class="carro__cerrar">
+        <a class="link carro__seguir" href="#" data-close-carro>Seguir comprando</a>
+        <button class="carro__x" type="button" aria-label="Seguir comprando" data-close-carro><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="carro__cuerpo">
+      <div class="envio" data-c-envio>
+        <p class="envio__txt" aria-live="polite" data-c-envio-txt>Te faltan <b>$55.700</b> para el despacho gratis</p>
+        <div class="envio__barra" aria-hidden="true"><i data-c-barra></i></div>
+        <div class="envio__sug" data-c-sug></div>
+      </div>
+      <ul class="lineas" data-c-lineas></ul>
+      <div class="carro__vacio" data-c-vacio hidden><a class="btn btn--verde" href="#" data-close-carro>Seguir comprando</a></div>
+    </div>
+    <div class="carro__pie" data-c-pie>
+      <p class="carro__tot"><span data-c-prod>Productos (3 packs)</span><b data-c-total>$94.300</b></p>
+      <p class="carro__iva">IVA incluido. Boleta o factura.</p>
+      <a class="btn btn--comprar" href="carro.html">Ir a pagar</a>
+      <p class="carro__sello"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pago seguro con Webpay</p>
+      <p class="carro__dev">Tienes 15 días para devolver tu compra sin dar motivo. <a href="cambios-y-devoluciones.html">Ver política de cambios</a></p>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- ===================== PIE ===================== -->
+<footer class="foot on-dark">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <img src="img/logo/primoficio_logo_una-tinta_blanco.svg" alt="Primoficio" width="170">
+        <p>Madera para construir y terminar tu obra, directo de nuestra planta en Lautaro.</p>
+      </div>
+      <nav aria-labelledby="f-prod"><h2 id="f-prod">Productos</h2>
+        <ul><li><a href="molduras.html">Molduras</a></li><li><a href="puertas-y-marcos.html">Puertas y marcos</a></li><li><a href="tableros.html">Tableros</a></li><li><a href="madera-dimensionada.html">Madera dimensionada</a></li><li><a href="polines.html">Polines</a></li></ul>
+      </nav>
+      <nav aria-labelledby="f-ayuda"><h2 id="f-ayuda">Ayuda</h2>
+        <ul><li><a href="despacho-y-retiro.html">Despacho y retiro</a></li><li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li><li><a href="cambios-y-devoluciones.html">Cambios y devoluciones</a></li><li><a href="terminos-y-condiciones.html">Términos y condiciones</a></li><li><a href="politica-de-privacidad.html">Política de privacidad</a></li><li><a href="guias-y-consejos.html">Guías y consejos</a></li></ul>
+      </nav>
+      <div><h2>Contacto</h2>
+        <ul><li><a href="#">WhatsApp [+56 9 ____ ____]</a></li><li><a href="#">[correo@primoficio.cl]</a></li><li>Planta Lautaro: Parcela 22, El Cardal, Lote B</li><li>Lunes a viernes, de 9:00 a 18:00</li></ul>
+      </div>
+    </div>
+    <div class="foot__legal">
+      <p>Primoficio es una marca de Comercializadora y Distribuidora Ferramenta SpA, RUT <span style="white-space:nowrap">77.066.489-6</span>, Parcela 22, El Cardal, Lote B, Lautaro, Región de La Araucanía.</p>
+      <p class="pago">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B5CF6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        Pago seguro con Webpay · Débito, crédito y prepago
+      </p>
+    </div>
+    <div class="foot__creditos">
+      <p>© 2026 Primoficio. Todos los derechos reservados.</p>
+      <p>Desarrollado por <a href="#">Delta Digital</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== WHATSAPP ===================== -->
+<a class="wa" id="whatsapp" href="#" aria-label="Escríbenos por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+</a>
+
+
+<script src="js/main.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/paginas.js"></script>
+</body>
+</html>

@@ -363,3 +363,4 @@
 @media (prefers-reduced-motion:reduce){
   .gal__main img,.pt__foto img,.fija,.faq summary svg,.calcu__res dd.cambia{transition:none;animation:none}
 }
+.ficha-guia{display:inline-block;margin-top:var(--s2)}

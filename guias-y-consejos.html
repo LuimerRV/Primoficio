@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guías y consejos · Primoficio</title>
+<meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="primoficio_icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="primoficio_icono_180.png">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/catalogo.css">
+<link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+<a class="sr-only" href="#contenido">Saltar al contenido</a>
+
+<!-- ===================== BARRA SUPERIOR ===================== -->
+<div class="topbar on-dark">
+  <span class="larga">Despacho gratis sobre $150.000 · Retiro en planta Lautaro</span>
+  <span class="corta">Despacho gratis sobre $150.000 · Retiro en Lautaro</span>
+</div>
+
+<!-- ===================== CABECERA ===================== -->
+<header class="hdr">
+  <div class="wrap hdr__row">
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer" data-open-drawer>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2D2F" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Primoficio, inicio">
+      <img src="img/logo/primoficio_logo_principal.svg" alt="Primoficio" width="150" height="42">
+      <span class="brand__bajada">Madera con oficio</span>
+    </a>
+    <form class="search" role="search" id="buscador" action="buscar.html">
+      <label class="sr-only" for="q">Buscar</label>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5E6467" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" name="q" type="search" placeholder="Busca por producto o medida: guardapolvo, 2 × 4, puerta 80…">
+    </form>
+    <button class="search-btn" aria-label="Buscar" aria-expanded="false" aria-controls="buscador" data-toggle-search>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2D2F" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <a class="cart" href="#" aria-label="Carro, 3 packs" aria-haspopup="dialog" aria-controls="carro" data-open-carro>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2D2F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.3 10.6a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.5-1.2L21 8H6.1"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg>
+    <span class="cart__n" aria-hidden="true">3</span></a>
+  </div>
+  <nav class="nav" aria-label="Categorías">
+    <ul class="wrap">
+      <li><a href="molduras.html">Molduras</a></li>
+      <li><a href="puertas-y-marcos.html">Puertas y marcos</a></li>
+      <li><a href="tableros.html">Tableros</a></li>
+      <li><a href="madera-dimensionada.html">Madera dimensionada</a></li>
+      <li><a href="polines.html">Polines</a></li>
+      <li class="sep"><a href="despacho-y-retiro.html">Despacho y retiro</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__bg" data-close-drawer></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menú">
+    <div class="drawer__top">
+      <img src="img/logo/primoficio_logo_principal.svg" alt="Primoficio" width="124">
+      <button class="menu-btn" style="display:grid" aria-label="Cerrar menú" data-close-drawer>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2D2F" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <ul>
+      <li><a href="molduras.html">Molduras</a></li>
+      <li><a href="puertas-y-marcos.html">Puertas y marcos</a></li>
+      <li><a href="tableros.html">Tableros</a></li>
+      <li><a href="madera-dimensionada.html">Madera dimensionada</a></li>
+      <li><a href="polines.html">Polines</a></li>
+      <li class="sep"><a href="despacho-y-retiro.html">Despacho y retiro</a></li>
+    </ul>
+  </div>
+</div>
+
+<main id="contenido">
+<div class="banda-ruta">
+  <nav class="wrap migas" aria-label="Ruta"><ol><li><a href="index.html">Inicio</a></li><li><span aria-current="page">Guías y consejos</span></li></ol></nav>
+</div>
+
+<!-- ===================== ENCABEZADO ===================== -->
+<section class="wrap gu-cab" aria-labelledby="t-gu">
+  <h1 id="t-gu" data-rv>Guías y consejos</h1>
+  <p class="lede" data-rv style="--d:.1s">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+  <div class="filtros gu-filtros" role="group" aria-label="Filtrar por familia de productos" data-rv style="--d:.15s"><button class="chip" type="button" aria-pressed="true" data-gu-f="todas">Todas <span class="mono">7</span></button><button class="chip" type="button" aria-pressed="false" data-gu-f="molduras">Molduras <span class="mono">2</span></button><button class="chip" type="button" aria-pressed="false" data-gu-f="puertas">Puertas y marcos <span class="mono">1</span></button><button class="chip" type="button" aria-pressed="false" data-gu-f="tableros">Tableros <span class="mono">1</span></button><button class="chip" type="button" aria-pressed="false" data-gu-f="madera">Madera dimensionada <span class="mono">2</span></button><button class="chip" type="button" aria-pressed="false" data-gu-f="polines">Polines <span class="mono">1</span></button></div>
+</section>
+
+<!-- ===================== GUÍA DESTACADA ===================== -->
+<section class="wrap" aria-label="Guía destacada">
+  <article class="gu-dest" data-fam="molduras" data-rv>
+    <div class="gu-dest__foto"><img src="img/paso-2.webp" srcset="img/paso-2-640.webp 640w, img/paso-2.webp 1200w" sizes="(max-width:860px) 100vw, 60vw" alt="" decoding="async"></div>
+    <div class="gu-dest__txt">
+      <p class="gu-tag">Molduras</p>
+      <h2><a href="guia-instalar-molduras.html">Lorem ipsum dolor sit amet, consectetur adipiscing elit</a></h2>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui.</p>
+      <p class="gu-min"><span class="mono">6 min</span> de lectura</p>
+      <span class="btn btn--verde gu-dest__btn" aria-hidden="true">Leer guía<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== GRILLA ===================== -->
+<section class="sec gu-lista" aria-label="Todas las guías">
+  <div class="wrap">
+    <div class="gu-grid" aria-live="polite">
+      <article class="gu-c" data-fam="puertas" data-rv style="--d:0.00s">
+        <div class="gu-c__foto"><img src="img/cat-puertas-marcos-pp.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="gu-c__txt">
+          <p class="gu-tag">Puertas y marcos</p>
+          <h3><a href="guia-instalar-molduras.html">Ut enim ad minim veniam, quis nostrud exercitation</a></h3>
+          <p class="gu-min"><span class="mono">7 min</span> de lectura</p>
+        </div>
+      </article>
+      <article class="gu-c" data-fam="madera" data-rv style="--d:0.06s">
+        <div class="gu-c__foto"><img src="img/cat-madera-dimensionada-pp.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="gu-c__txt">
+          <p class="gu-tag">Madera dimensionada</p>
+          <h3><a href="guia-instalar-molduras.html">Excepteur sint occaecat cupidatat non proident</a></h3>
+          <p class="gu-min"><span class="mono">6 min</span> de lectura</p>
+        </div>
+      </article>
+      <article class="gu-c" data-fam="polines" data-rv style="--d:0.12s">
+        <div class="gu-c__foto"><img src="img/cat-polines-pp.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="gu-c__txt">
+          <p class="gu-tag">Polines</p>
+          <h3><a href="guia-instalar-molduras.html">Nullam varius turpis et commodo pharetra</a></h3>
+          <p class="gu-min"><span class="mono">5 min</span> de lectura</p>
+        </div>
+      </article>
+      <article class="gu-c" data-fam="molduras" data-rv style="--d:0.18s">
+        <div class="gu-c__foto"><img src="img/paso-1-640.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="gu-c__txt">
+          <p class="gu-tag">Molduras</p>
+          <h3><a href="guia-instalar-molduras.html">Sed do eiusmod tempor incididunt ut labore</a></h3>
+          <p class="gu-min"><span class="mono">4 min</span> de lectura</p>
+        </div>
+      </article>
+      <article class="gu-c" data-fam="tableros" data-rv style="--d:0.24s">
+        <div class="gu-c__foto"><img src="img/cat-tableros-pp.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="gu-c__txt">
+          <p class="gu-tag">Tableros</p>
+          <h3><a href="guia-instalar-molduras.html">Duis aute irure dolor in reprehenderit</a></h3>
+          <p class="gu-min"><span class="mono">5 min</span> de lectura</p>
+        </div>
+      </article>
+      <article class="gu-c" data-fam="madera" data-rv style="--d:0.30s">
+        <div class="gu-c__foto"><img src="img/remanufactura-finger-f-800.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="gu-c__txt">
+          <p class="gu-tag">Madera dimensionada</p>
+          <h3><a href="guia-instalar-molduras.html">Curabitur pretium tincidunt lacus nulla gravida</a></h3>
+          <p class="gu-min"><span class="mono">8 min</span> de lectura</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 9 · SUSCRIPCIÓN ===================== -->
+<section class="subs" aria-labelledby="t-subs">
+  <div class="subs__copy on-green">
+    <h2 id="t-subs" data-rv>Guías de instalación y ofertas de temporada</h2>
+    <p data-rv style="--d:.1s">Déjanos tu correo y recibe $5.000 de descuento en tu primera compra sobre $50.000, más guías para medir, cortar e instalar y los packs de cada temporada.</p>
+    <form class="subs__form" data-rv style="--d:.2s" onsubmit="return false">
+      <label class="sr-only" for="mail">Correo</label>
+      <input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.cl">
+      <button class="btn btn--blanco" type="submit">Suscribirme</button>
+    </form>
+    <p class="subs__legal" data-rv style="--d:0.3s">Al suscribirte, aceptas recibir correos de Primoficio con guías y ofertas. Puedes darte de baja cuando quieras desde el enlace de cada correo. Lee nuestra <a href="politica-de-privacidad.html">Política de privacidad</a>.</p>
+    <p class="subs__legal" data-rv style="--d:0.4s">Cupón de $5.000 para tu primera compra sobre $50.000 (IVA incluido, sin contar el despacho). Uno por persona, válido por 30 días desde que lo recibes. No se acumula con otros cupones. <a href="terminos-y-condiciones.html#bases-cupon">Ver bases</a>.</p>
+  </div>
+  <div class="subs__img">
+    <div class="img"><img data-rv="img" src="img/suscripcion-manos.webp" srcset="img/suscripcion-manos-800.webp 800w, img/suscripcion-manos.webp 1400w" sizes="50vw" alt="Manos de un carpintero sosteniendo dos molduras de pino" width="1400" height="1400" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<!-- ===================== CARRO DESPLEGABLE ===================== -->
+<div class="carro" id="carro" aria-hidden="true">
+  <div class="carro__bg" data-close-carro></div>
+  <div class="carro__panel" role="dialog" aria-modal="true" aria-labelledby="t-carro">
+    <div class="carro__cab">
+      <h2 id="t-carro">Tu carro <span data-c-npacks>3 packs</span></h2>
+      <div class="carro__cerrar">
+        <a class="link carro__seguir" href="#" data-close-carro>Seguir comprando</a>
+        <button class="carro__x" type="button" aria-label="Seguir comprando" data-close-carro><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="carro__cuerpo">
+      <div class="envio" data-c-envio>
+        <p class="envio__txt" aria-live="polite" data-c-envio-txt>Te faltan <b>$55.700</b> para el despacho gratis</p>
+        <div class="envio__barra" aria-hidden="true"><i data-c-barra></i></div>
+        <div class="envio__sug" data-c-sug></div>
+      </div>
+      <ul class="lineas" data-c-lineas></ul>
+      <div class="carro__vacio" data-c-vacio hidden><a class="btn btn--verde" href="#" data-close-carro>Seguir comprando</a></div>
+    </div>
+    <div class="carro__pie" data-c-pie>
+      <p class="carro__tot"><span data-c-prod>Productos (3 packs)</span><b data-c-total>$94.300</b></p>
+      <p class="carro__iva">IVA incluido. Boleta o factura.</p>
+      <a class="btn btn--comprar" href="carro.html">Ir a pagar</a>
+      <p class="carro__sello"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pago seguro con Webpay</p>
+      <p class="carro__dev">Tienes 15 días para devolver tu compra sin dar motivo. <a href="cambios-y-devoluciones.html">Ver política de cambios</a></p>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- ===================== PIE ===================== -->
+<footer class="foot on-dark">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <img src="img/logo/primoficio_logo_una-tinta_blanco.svg" alt="Primoficio" width="170">
+        <p>Madera para construir y terminar tu obra, directo de nuestra planta en Lautaro.</p>
+      </div>
+      <nav aria-labelledby="f-prod"><h2 id="f-prod">Productos</h2>
+        <ul><li><a href="molduras.html">Molduras</a></li><li><a href="puertas-y-marcos.html">Puertas y marcos</a></li><li><a href="tableros.html">Tableros</a></li><li><a href="madera-dimensionada.html">Madera dimensionada</a></li><li><a href="polines.html">Polines</a></li></ul>
+      </nav>
+      <nav aria-labelledby="f-ayuda"><h2 id="f-ayuda">Ayuda</h2>
+        <ul><li><a href="despacho-y-retiro.html">Despacho y retiro</a></li><li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li><li><a href="cambios-y-devoluciones.html">Cambios y devoluciones</a></li><li><a href="terminos-y-condiciones.html">Términos y condiciones</a></li><li><a href="politica-de-privacidad.html">Política de privacidad</a></li><li><a href="guias-y-consejos.html">Guías y consejos</a></li></ul>
+      </nav>
+      <div><h2>Contacto</h2>
+        <ul><li><a href="#">WhatsApp [+56 9 ____ ____]</a></li><li><a href="#">[correo@primoficio.cl]</a></li><li>Planta Lautaro: Parcela 22, El Cardal, Lote B</li><li>Lunes a viernes, de 9:00 a 18:00</li></ul>
+      </div>
+    </div>
+    <div class="foot__legal">
+      <p>Primoficio es una marca de Comercializadora y Distribuidora Ferramenta SpA, RUT <span style="white-space:nowrap">77.066.489-6</span>, Parcela 22, El Cardal, Lote B, Lautaro, Región de La Araucanía.</p>
+      <p class="pago">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B5CF6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        Pago seguro con Webpay · Débito, crédito y prepago
+      </p>
+    </div>
+    <div class="foot__creditos">
+      <p>© 2026 Primoficio. Todos los derechos reservados.</p>
+      <p>Desarrollado por <a href="#">Delta Digital</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== WHATSAPP ===================== -->
+<a class="wa" id="whatsapp" href="#" aria-label="Escríbenos por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+</a>
+
+
+<script src="js/main.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/paginas.js"></script>
+</body>
+</html>

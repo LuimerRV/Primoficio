@@ -65,8 +65,19 @@ h1,h2,h3{font-weight:800;letter-spacing:-.022em;line-height:1.06;text-wrap:balan
 .btn--blanco:hover{background:var(--pf-verde-suave);border-color:var(--pf-verde-suave)}
 .btn--borde-blanco{background:transparent;color:#fff;border-color:#fff}
 .btn--borde-blanco:hover{background:rgba(255,255,255,.12)}
-.link{color:var(--pf-verde-pino);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;transition:text-underline-offset .35s var(--ease),text-decoration-thickness .35s var(--ease)}
-.link:hover{text-decoration-thickness:3px;text-underline-offset:6px}
+/* Enlaces de texto: sin subrayado, con la flecha corta de los botones; al pasar el mouse la flecha avanza */
+.link{--flecha:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  color:var(--pf-verde-pino);font-weight:700;text-decoration:none;white-space:nowrap;transition:color .35s var(--ease)}
+.link::after{content:"";display:inline-block;width:.95em;height:.95em;margin-left:6px;vertical-align:-.12em;background:currentColor;
+  -webkit-mask:var(--flecha) center/contain no-repeat;mask:var(--flecha) center/contain no-repeat;transition:translate .35s var(--ease)}
+.link:hover{color:#346623}
+.link:hover::after,.link:focus-visible::after{translate:3px 0}
+/* «Volver»: la flecha va antes y apunta hacia atrás */
+.res__volver::after{content:none}
+.res__volver::before{content:"";display:inline-block;width:.95em;height:.95em;margin-right:6px;vertical-align:-.12em;background:currentColor;rotate:180deg;
+  -webkit-mask:var(--flecha) center/contain no-repeat;mask:var(--flecha) center/contain no-repeat;transition:translate .35s var(--ease)}
+.res__volver:hover::before{translate:-3px 0}
+@media (prefers-reduced-motion:reduce){.link,.link::after,.res__volver::before{transition:none}}
 
 /* Imágenes pendientes (se reemplazan por fotos de Magnific / ferramenta.cl) */
 .img{position:relative;background:#E8E7DB;overflow:hidden}

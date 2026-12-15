@@ -28,10 +28,10 @@
       <img src="img/logo/primoficio_logo_principal.svg" alt="Primoficio" width="150" height="42">
       <span class="brand__bajada">Madera con oficio</span>
     </a>
-    <form class="search" role="search" id="buscador">
+    <form class="search" role="search" id="buscador" action="buscar.html">
       <label class="sr-only" for="q">Buscar</label>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5E6467" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Busca por producto o medida: guardapolvo, 2 × 4, puerta 80…">
+      <input id="q" name="q" type="search" placeholder="Busca por producto o medida: guardapolvo, 2 × 4, puerta 80…">
     </form>
     <button class="search-btn" aria-label="Buscar" aria-expanded="false" aria-controls="buscador" data-toggle-search>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2D2F" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -47,7 +47,7 @@
       <li><a href="tableros.html">Tableros</a></li>
       <li><a href="madera-dimensionada.html">Madera dimensionada</a></li>
       <li><a href="polines.html">Polines</a></li>
-      <li class="sep"><a href="#">Despacho y retiro</a></li>
+      <li class="sep"><a href="despacho-y-retiro.html">Despacho y retiro</a></li>
     </ul>
   </nav>
 </header>
@@ -67,7 +67,7 @@
       <li><a href="tableros.html">Tableros</a></li>
       <li><a href="madera-dimensionada.html">Madera dimensionada</a></li>
       <li><a href="polines.html">Polines</a></li>
-      <li class="sep"><a href="#">Despacho y retiro</a></li>
+      <li class="sep"><a href="despacho-y-retiro.html">Despacho y retiro</a></li>
     </ul>
   </div>
 </div>
@@ -198,7 +198,7 @@
         <div class="ent__body">
           <h3>Despacho a Temuco (incluido Labranza), Padre Las Casas, Lautaro y Cajón.</h3>
           <p>Sobre $150.000 es gratis; bajo ese monto, el valor se calcula en el carro según el volumen y la comuna.</p>
-          <a class="link" href="#">Ver comunas y tarifas</a>
+          <a class="link" href="despacho-y-retiro.html#despacho">Ver comunas y tarifas</a>
         </div>
       </div>
       <div class="ent" data-rv style="--d:0.12s">
@@ -206,7 +206,7 @@
         <div class="ent__body">
           <h3>Retiro en planta Lautaro.</h3>
           <p>Compra en línea y retira en Parcela 22, El Cardal, Lote B, Lautaro, de lunes a viernes, de 9:00 a 18:00. Te avisamos por WhatsApp o correo cuando tu pedido esté listo.</p>
-          <a class="link" href="#">Cómo llegar a la planta</a>
+          <a class="link" href="despacho-y-retiro.html#retiro">Cómo llegar a la planta</a>
         </div>
       </div>
     </div>
@@ -249,7 +249,7 @@
       <p class="carro__iva">IVA incluido. Boleta o factura.</p>
       <a class="btn btn--comprar" href="carro.html">Ir a pagar</a>
       <p class="carro__sello"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pago seguro con Webpay</p>
-      <p class="carro__dev">Tienes 15 días para devolver tu compra sin dar motivo. <a href="#">Ver política de cambios</a></p>
+      <p class="carro__dev">Tienes 15 días para devolver tu compra sin dar motivo. <a href="cambios-y-devoluciones.html">Ver política de cambios</a></p>
     </div>
   </div>
 </div>
@@ -264,8 +264,8 @@
       <input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.cl">
       <button class="btn btn--blanco" type="submit">Suscribirme</button>
     </form>
-    <p class="subs__legal" data-rv style="--d:0.3s">Al suscribirte, aceptas recibir correos de Primoficio con guías y ofertas. Puedes darte de baja cuando quieras desde el enlace de cada correo. Lee nuestra <a href="#">Política de privacidad</a>.</p>
-    <p class="subs__legal" data-rv style="--d:0.4s">Cupón de $5.000 para tu primera compra sobre $50.000 (IVA incluido, sin contar el despacho). Uno por persona, válido por 30 días desde que lo recibes. No se acumula con otros cupones. <a href="#">Ver bases</a>.</p>
+    <p class="subs__legal" data-rv style="--d:0.3s">Al suscribirte, aceptas recibir correos de Primoficio con guías y ofertas. Puedes darte de baja cuando quieras desde el enlace de cada correo. Lee nuestra <a href="politica-de-privacidad.html">Política de privacidad</a>.</p>
+    <p class="subs__legal" data-rv style="--d:0.4s">Cupón de $5.000 para tu primera compra sobre $50.000 (IVA incluido, sin contar el despacho). Uno por persona, válido por 30 días desde que lo recibes. No se acumula con otros cupones. <a href="terminos-y-condiciones.html#bases-cupon">Ver bases</a>.</p>
   </div>
   <div class="subs__img">
     <div class="img"><img data-rv="img" src="img/suscripcion-manos.webp" srcset="img/suscripcion-manos-800.webp 800w, img/suscripcion-manos.webp 1400w" sizes="50vw" alt="Manos de un carpintero sosteniendo dos molduras de pino" width="1400" height="1400" loading="lazy" decoding="async"></div>
@@ -285,7 +285,7 @@
         <ul><li><a href="molduras.html">Molduras</a></li><li><a href="puertas-y-marcos.html">Puertas y marcos</a></li><li><a href="tableros.html">Tableros</a></li><li><a href="madera-dimensionada.html">Madera dimensionada</a></li><li><a href="polines.html">Polines</a></li></ul>
       </nav>
       <nav aria-labelledby="f-ayuda"><h2 id="f-ayuda">Ayuda</h2>
-        <ul><li><a href="#">Despacho y retiro</a></li><li><a href="#">Preguntas frecuentes</a></li><li><a href="#">Cambios y devoluciones</a></li><li><a href="#">Términos y condiciones</a></li><li><a href="#">Política de privacidad</a></li><li><a href="#">Guías y consejos</a></li></ul>
+        <ul><li><a href="despacho-y-retiro.html">Despacho y retiro</a></li><li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li><li><a href="cambios-y-devoluciones.html">Cambios y devoluciones</a></li><li><a href="terminos-y-condiciones.html">Términos y condiciones</a></li><li><a href="politica-de-privacidad.html">Política de privacidad</a></li><li><a href="guias-y-consejos.html">Guías y consejos</a></li></ul>
       </nav>
       <div><h2>Contacto</h2>
         <ul><li><a href="#">WhatsApp [+56 9 ____ ____]</a></li><li><a href="#">[correo@primoficio.cl]</a></li><li>Planta Lautaro: Parcela 22, El Cardal, Lote B</li><li>Lunes a viernes, de 9:00 a 18:00</li></ul>
